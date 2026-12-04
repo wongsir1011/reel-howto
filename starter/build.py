@@ -248,7 +248,7 @@ def tts_all(cfg, only=None):
     load_env()
     for k in ENGINE_KEYS[engine]:
         if not os.environ.get(k):
-            raise SystemExit(f".env 缺少 {k}（{engine} 引擎需要）")
+            raise SystemExit(f"搵唔到 {k}（{engine} 引擎需要）：喺 .env 填，或者設定系統環境變數 {k}")
     sig = engine_sig(engine, cfg)
     CUE_DIR.mkdir(parents=True, exist_ok=True)
     jobs = []

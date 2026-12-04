@@ -4,7 +4,7 @@
 
 ## 一定要跟
 
-- **保安**：`.env` 入面嘅 API key 永遠唔好顯示、print、commit 或者放入交付檔。唔好叫用戶將 key 貼喺對話入面，叫佢自己打開 `.env` 填。
+- **保安**：`.env` 入面嘅 API key 永遠唔好顯示、print、commit 或者放入交付檔。唔好叫用戶將 key 貼喺對話入面，叫佢自己打開 `.env` 填，或者設定系統環境變數 `MM_KEY`。任何嘢上載或者 commit 去 GitHub 之前，行 `python reel.py scan <資料夾>`。
 - **先確認**：課題清單同劇本要一次過俾用戶確認，確認咗先寫 spec 同出片。出片（配音）會收費。
 - **內容準確**：定義、單位要跟現行官方課程；例題數字一律用 Python 計過，計算寫喺 spec 頂部註解。
 - **自己睇圖**：每次 `python reel.py qa` 之後，打開 `projects/<slug>/build/qa_sheet.png` 用眼檢查，執好先出片。

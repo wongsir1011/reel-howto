@@ -22,7 +22,19 @@
 python setup.py
 ```
 
-佢會裝埋其餘套件、瀏覽器同思源字型，並開一個 `.env`。用 MiniMax 就自己打開 `.env` 填 `MM_KEY=`，**唔好將 key 貼俾 AI 或者上傳去 GitHub**（`.gitignore` 已經排除咗 `.env`）。
+佢會裝埋其餘套件、瀏覽器同思源字型，並開一個 `.env`（設定檔，`.gitignore` 已經排除）。MiniMax key 兩個方法揀一個，**唔好貼俾 AI**：
+
+1. 自己打開 `.env`，喺 `MM_KEY=` 後面填。
+2. 用系統環境變數（電腦入面冇 key 檔，更安全），之後重開終端機：
+   - Mac / Linux：`echo 'export MM_KEY="你的key"' >> ~/.zshrc`
+   - Windows：`setx MM_KEY "你的key"`
+
+## 保安
+
+- 網站係 GitHub Pages 靜態頁，**唔需要亦唔會用到 key**；key 只喺本機出片時用。
+- GitHub 網頁上載**唔理 `.gitignore`**：只可以上載 `site_out/` 入面嘅檔案，唔好拖成個 `starter` 上去。
+- 上載任何嘢之前行 `python reel.py scan <資料夾>`；`python reel.py site` 會自動檢查 `site_out/`。
+- 萬一 key 上咗 GitHub：即刻去 MiniMax 撤銷再開新嘅，刪檔案唔夠（有歷史記錄）。
 
 ## 試一條
 
@@ -44,7 +56,7 @@ python reel.py deliver demand_law "需求定律"
 ## 資料夾
 
 ```
-reel.py          一個指令行晒流程（qa / render / check / deliver / site / meta）
+reel.py          一個指令行晒流程（qa / render / check / deliver / site / meta / scan）
 setup.py         第一次安裝
 gen.py           spec → HTML 畫面
 build.py         配音 → 字幕 → 錄影 → MP4

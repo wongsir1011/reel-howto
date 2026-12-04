@@ -7,6 +7,7 @@
   python reel.py deliver demand_law "需求定律"  將影片、字幕、封面複製去 output/<課題>/，檔名用課題名
   python reel.py site                         按 site/config.json 壓縮影片、砌網站 → site_out/
   python reel.py meta                         按 site/config.json 出 YouTube 標題描述 → youtube/videos.json
+  python reel.py scan <資料夾>                 上載去 GitHub 之前檢查有冇 API key 或者 .env（site 會自動做）
 
 可以一次過做幾條：python reel.py qa specs/a.py specs/b.py ；python reel.py render a b"""
 import os, re, shutil, subprocess, sys
@@ -81,13 +82,49 @@ def deliver(slug, title):
     print('→', out)
 
 
+SECRET_NAMES = ('.env', 'client_secret.json', 'token.json')
+TEXT_EXT = {'.html', '.htm', '.js', '.json', '.css', '.txt', '.md', '.py', '.srt', '.csv', '.xml', '.yml', '.yaml', '.env', ''}
+
+
+def secret_values():
+    vals = set()
+    for k in ('MM_KEY', 'GEMINI_KEY'):
+        if os.environ.get(k): vals.add(os.environ[k])
+    env = KIT / '.env'
+    if env.exists():
+        for line in env.read_text(encoding='utf-8').splitlines():
+            if '=' in line and line.split('=', 1)[0].strip() in ('MM_KEY', 'GEMINI_KEY') and line.split('=', 1)[1].strip():
+                vals.add(line.split('=', 1)[1].strip())
+    return {v for v in vals if len(v) >= 12}
+
+
+def scan(folder):
+    """上載之前檢查：唔可以有 .env、Google 憑證、或者任何 API key 字串。"""
+    folder = Path(folder).resolve(); vals = secret_values(); bad = []
+    pat = re.compile(r'(MM_KEY|GEMINI_KEY)\s*=\s*\S{12,}|eyJhbGciOi[\w-]{20,}|AIza[\w-]{30,}|sk-[A-Za-z0-9_-]{20,}')
+    for f in folder.rglob('*'):
+        if not f.is_file() or 'node_modules' in f.parts: continue
+        if f.name in SECRET_NAMES: bad.append((f, '敏感檔案')); continue
+        if f.suffix.lower() not in TEXT_EXT or f.stat().st_size > 5_000_000: continue
+        t = f.read_text(encoding='utf-8', errors='ignore')
+        if any(v in t for v in vals) or pat.search(t): bad.append((f, '似 API key 嘅字串'))
+    if bad:
+        print('✗ 唔好上載！搵到：')
+        for f, why in bad: print(f'   {f.relative_to(folder)}（{why}）')
+        sys.exit(1)
+    print(f'✓ {folder.name}：冇搵到 key 或者敏感檔案，可以上載')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('qa', 'render', 'check', 'deliver', 'site', 'meta'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('qa', 'render', 'check', 'deliver', 'site', 'meta', 'scan'):
         sys.exit(__doc__)
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == 'qa': qa(args)
     elif cmd == 'render': render(args)
     elif cmd == 'check': check(args)
     elif cmd == 'deliver': deliver(*args[:2])
-    elif cmd == 'site': run([PY, KIT / 'site' / 'build_site.py'])
+    elif cmd == 'site':
+        run([PY, KIT / 'site' / 'build_site.py'])
+        import json; scan(KIT / json.loads((KIT / 'site' / 'config.json').read_text(encoding='utf-8')).get('out', 'site_out'))
+    elif cmd == 'scan': scan(args[0] if args else KIT / 'site_out')
     elif cmd == 'meta': run([PY, KIT / 'youtube' / 'make_meta.py'])

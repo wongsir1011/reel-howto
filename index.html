@@ -122,7 +122,7 @@ code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monosp
 pre.sh{background:light-dark(#1E1A2E,#0E0B1C);color:#DDE6FF;border-radius:14px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:10px 0;border:3px solid var(--edge)}
 .expect{border-left:6px solid var(--green);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
 .warn{border-left:6px solid var(--red);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
-.expect b,.warn b{display:block;font-size:14px}
+.expect>b:first-child,.warn>b:first-child{display:block;font-size:14px}
 figure{margin:14px 0}
 figure img{width:100%;height:auto;border:3px solid var(--edge);border-radius:16px;display:block;background:#fff}
 figcaption{font-size:14px;color:var(--muted);margin-top:6px}
@@ -325,7 +325,15 @@ python reel.py qa specs/demand_law.py</pre>
 我想同你合作做「一條片睇明」溫書短片。我上載咗三個檔：AGENTS.md（規則）、SKILL.md（製作流程同 spec 寫法）、demand_law.py（spec 範例）。你冇辦法喺我部電腦行指令，所以分工係：你負責寫劇本同 spec（每次俾我完整檔案，我複製存檔），我負責行指令，再將結果同檢查圖上載俾你睇。請讀完三個檔，用幾句總結規則同 spec 結構，答我「明白」。</div>
       <p class="fine">Windows 唔得就試 <code>py</code> 代替 <code>python</code>；Mac 可能要打 <code>python3</code>。<code>.agents</code> 係隱藏資料夾：Mac 喺 Finder 按 Cmd + Shift + . 顯示；Windows 喺檔案總管「檢視」剔「隱藏的項目」。</p>
       </div>
-      <div class="warn"><b>⚠ 配音 key 自己填</b>用 MiniMax 就自己打開 <code>starter/.env</code>，喺 <code>MM_KEY=</code> 後面貼 key。唔好將 key 貼喺對話入面，亦唔好上載 <code>.env</code> 去 GitHub。想先免費試，將 <code>TTS_ENGINE=minimax</code> 改做 <code>edge</code>。</div>
+      <div class="warn"><b>⚠ 配音 key 自己填，唔好貼俾 AI</b>兩個方法揀一個（想先免費試，就將 <code>starter/.env</code> 入面 <code>TTS_ENGINE=minimax</code> 改做 <code>edge</code>，唔使 key）：
+        <br>① <b>寫入 <code>starter/.env</code></b>：打開檔案，喺 <code>MM_KEY=</code> 後面貼 key。呢個檔只留喺你部電腦，套件嘅 <code>.gitignore</code> 已經排除咗佢。
+        <br>② <b>用系統環境變數（更安全，電腦入面冇 key 檔）</b>：
+        <pre class="sh">Mac / Linux（貼入終端機，之後重開終端機）
+echo 'export MM_KEY="你的key"' >> ~/.zshrc
+
+Windows（貼入命令提示字元，之後重開視窗）
+setx MM_KEY "你的key"</pre>
+        程式會先讀環境變數，<code>.env</code> 入面 <code>MM_KEY=</code> 留空就得。</div>
       <div class="expect"><b>✓ 預期結果</b>見到一張排滿 20 幾格畫面嘅檢查圖，係「需求定律」示範片每句完結嗰格。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
@@ -437,6 +445,7 @@ python reel.py deliver slug名 "課題名"</pre>
         <li><b>Settings</b> → <b>Pages</b> → Source 揀 <b>Deploy from a branch</b>，Branch 揀 <b>main</b>、<b>/ (root)</b> → Save。</li>
         <li>等一兩分鐘，網址就係 <code>https://你的帳戶.github.io/dse-econ/</code>。</li>
       </ol>
+      <div class="warn"><b>⛔ 只可以上載 site_out 入面嘅檔案</b>GitHub 網頁上載<b>唔會理 <code>.gitignore</code></b>：拖錯成個 <code>starter</code> 資料夾上去，<code>.env</code> 入面嘅 key 就會公開俾全世界睇。上載前行一次 <code>python reel.py scan site_out</code>（<code>reel.py site</code> 亦會自動做），見到「✓ 可以上載」先上。萬一上錯咗，即刻去 MiniMax 撤銷條 key 再開新嘅，刪檔案唔夠，因為 GitHub 有歷史記錄。</div>
       <div class="warn"><b>⚠ 網頁上載限制</b>經 GitHub 網頁上載每個檔案最大 25 MB，壓縮後嘅片每條約 3 MB，冇問題。片多嘅話分幾次上載；用 Claude Code 或 Antigravity 就可以直接叫 AI 幫你 git push。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
@@ -474,7 +483,7 @@ python reel.py deliver slug名 "課題名"</pre>
     <div class="card"><h3>🧮 數字唔好靠估</h3><p>叫 AI 每個例題都用 Python 計，計算寫喺 spec 頂部。圖表、旁白、字卡、公式四樣要一致。</p></div>
     <div class="card"><h3>📐 字出界、重疊</h3><p>長公式、長標籤最常出事。每次一定睇 QA 檢查圖，唔好直接出片。</p></div>
     <div class="card"><h3>📱 被介面遮住</h3><p>畫面底部 y 1550 以下會俾 IG、YouTube 介面遮，字幕區 1360–1530 唔好放內容。</p></div>
-    <div class="card"><h3>🔑 API key 外洩</h3><p>key 只放 <code>.env</code>，唔好貼喺對話、截圖或者 GitHub。懷疑外洩即刻去 MiniMax 撤銷再開新嘅。</p></div>
+    <div class="card"><h3>🔑 API key 外洩</h3><p>key 只放本機嘅 <code>.env</code> 或者系統環境變數，唔好貼喺對話、截圖或者 GitHub。上載前行 <code>python reel.py scan</code>。懷疑外洩即刻去 MiniMax 撤銷再開新嘅。網站係靜態頁，唔需要 key，所以唔使 Vercel／Cloudflare 嗰類 secrets。</p></div>
     <div class="card"><h3>📚 版權</h3><p>唔好照抄出版社教科書、補習筆記或者試題原文。用自己嘅例子同說法，引用官方課程就冇問題。</p></div>
     <div class="card"><h3>🧑‍🏫 人一定要睇</h3><p>AI 唔係次次啱。劇本確認、聽讀音呢兩步唔可以慳，出錯會誤導學生。</p></div>
   </div>
@@ -492,7 +501,7 @@ python reel.py deliver slug名 "課題名"</pre>
     <h3>套件入面有咩</h3>
     <div class="tw"><table>
       <tbody>
-        <tr><td><code>reel.py</code></td><td>一個指令行晒流程：qa、render、check、deliver、site、meta</td></tr>
+        <tr><td><code>reel.py</code></td><td>一個指令行晒流程：qa、render、check、deliver、site、meta，同埋上載前檢查 key 嘅 scan</td></tr>
         <tr><td><code>setup.py</code></td><td>一次性安裝（Mac、Windows、Linux 通用）</td></tr>
         <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Codex、Antigravity 會自動讀；Gemini CLI 讀內容一樣嘅 <code>GEMINI.md</code>）</td></tr>
         <tr><td><code>.agents/skills/reel-maker/</code></td><td>完整製作流程（skill），亦可以壓縮上載去 Claude</td></tr>
