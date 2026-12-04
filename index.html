@@ -265,10 +265,10 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
       <ul>
         <li><b>Claude</b>：Claude Code</li>
         <li><b>ChatGPT</b>：Codex（ChatGPT 帳戶登入）</li>
-        <li><b>Gemini</b>：Google Antigravity 或 Gemini CLI</li>
+        <li><b>Gemini</b>：Google Antigravity（<b>香港暫未支援</b>）</li>
         <li><b>Grok</b>：Grok Build（要 SuperGrok 或 X Premium+）</li>
       </ul>
-      <p class="fine">要裝 Python、Node.js、ffmpeg；第一次大約 15–30 分鐘。各工具免費額度同訂閱要求會變，以官方為準。</p>
+      <p class="fine">要裝 Python、Node.js、ffmpeg；第一次大約 15–30 分鐘。各工具嘅地區、免費額度同訂閱要求會變，以官方為準：例如 Antigravity 暫未支援香港；Gemini CLI 用 Google 帳戶登入嘅免費用法已於 2026 年 6 月停止。</p>
     </div>
     <div class="card route">
       <h3>C｜網頁版 ＋ 自己行指令 <span class="pill">最多人用到</span></h3>
@@ -308,8 +308,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
       <div class="tools">
         <div><b>Claude Code</b>跟 Anthropic 官方安裝，喺 <code>starter</code> 資料夾打 <code>claude</code></div>
         <div><b>Codex（ChatGPT）</b><code>npm i -g @openai/codex</code>，喺 <code>starter</code> 打 <code>codex</code>，用 ChatGPT 帳戶登入</div>
-        <div><b>Antigravity（Gemini）</b>下載 Antigravity，File → Open Folder 揀 <code>starter</code></div>
-        <div><b>Gemini CLI</b><code>npm i -g @google/gemini-cli</code>，喺 <code>starter</code> 打 <code>gemini</code>，用 Google 帳戶登入</div>
+        <div><b>Antigravity（Gemini）</b>下載 Antigravity，打開 <code>starter</code> 資料夾。<b>注意：Google 官方暫未喺香港提供</b>，帳戶地區要喺支援地區先用到</div>
         <div><b>Grok Build</b><code>npm i -g @xai-official/grok</code>，喺 <code>starter</code> 打 <code>grok</code></div>
       </div>
       <p>開好之後貼：</p>
@@ -446,7 +445,7 @@ python reel.py deliver slug名 "課題名"</pre>
         <li>等一兩分鐘，網址就係 <code>https://你的帳戶.github.io/dse-econ/</code>。</li>
       </ol>
       <div class="warn"><b>⛔ 只可以上載 site_out 入面嘅檔案</b>GitHub 網頁上載<b>唔會理 <code>.gitignore</code></b>：拖錯成個 <code>starter</code> 資料夾上去，<code>.env</code> 入面嘅 key 就會公開俾全世界睇。上載前行一次 <code>python reel.py scan site_out</code>（<code>reel.py site</code> 亦會自動做），見到「✓ 可以上載」先上。萬一上錯咗，即刻去 MiniMax 撤銷條 key 再開新嘅，刪檔案唔夠，因為 GitHub 有歷史記錄。</div>
-      <div class="warn"><b>⚠ 網頁上載限制</b>經 GitHub 網頁上載每個檔案最大 25 MB，壓縮後嘅片每條約 3 MB，冇問題。片多嘅話分幾次上載；用 Claude Code 或 Antigravity 就可以直接叫 AI 幫你 git push。</div>
+      <div class="warn"><b>⚠ 網頁上載限制</b>經 GitHub 網頁上載每個檔案最大 25 MB，壓縮後嘅片每條約 3 MB，冇問題。片多嘅話分幾次上載；用編程代理（路線 B）就可以直接叫 AI 幫你 git push。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
   </details>
@@ -503,7 +502,7 @@ python reel.py deliver slug名 "課題名"</pre>
       <tbody>
         <tr><td><code>reel.py</code></td><td>一個指令行晒流程：qa、render、check、deliver、site、meta，同埋上載前檢查 key 嘅 scan</td></tr>
         <tr><td><code>setup.py</code></td><td>一次性安裝（Mac、Windows、Linux 通用）</td></tr>
-        <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Codex、Antigravity 會自動讀；Gemini CLI 讀內容一樣嘅 <code>GEMINI.md</code>）</td></tr>
+        <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Codex、Antigravity 會自動讀；<code>GEMINI.md</code> 內容一樣，俾 Gemini 系工具用）</td></tr>
         <tr><td><code>.agents/skills/reel-maker/</code></td><td>完整製作流程（skill），亦可以壓縮上載去 Claude</td></tr>
         <tr><td><code>specs/</code></td><td>示範 spec：經濟「需求定律」、物理「v-t 圖」</td></tr>
         <tr><td><code>site/</code></td><td>網站範本同設定</td></tr>
