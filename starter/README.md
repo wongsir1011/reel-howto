@@ -37,7 +37,8 @@ python reel.py deliver demand_law "需求定律"
 
 ## 叫 AI 幫你做
 
-- **Claude Code / Antigravity**：用佢開呢個資料夾。佢會自動讀 `AGENTS.md`（規則）同 `.agents/skills/reel-maker/SKILL.md`（流程）。然後同佢講：「幫我做 [科目] 嘅溫書短片，先列課題清單」。
+- **編程代理（Claude Code、Codex、Antigravity、Gemini CLI、Grok Build）**：用佢開呢個資料夾。規則喺 `AGENTS.md`（Gemini CLI 讀 `GEMINI.md`，內容一樣），流程喺 `.agents/skills/reel-maker/SKILL.md`。第一句叫佢「先讀 AGENTS.md 同 SKILL.md」，然後講：「幫我做 [科目] 嘅溫書短片，先列課題清單」。
+- **ChatGPT／Gemini／Grok 網頁版**：上載 `AGENTS.md`、`SKILL.md` 同 `specs/demand_law.py`，叫佢寫 spec 俾你；你自己存檔同行 `python reel.py …`，再將檢查圖上載俾佢睇。詳細步驟見教學網站第 4 節路線 C。
 - **Claude 網頁版**：將 `.agents/skills/reel-maker` 資料夾壓縮成 zip，喺 Claude 設定入面上載做 skill；再上載成個 starter 資料夾做專案檔案。
 
 ## 資料夾

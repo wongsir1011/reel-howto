@@ -95,8 +95,8 @@ th{font-weight:900;font-size:14px;color:var(--muted)}
 .res span{font-size:13px;color:var(--muted);font-weight:700}
 .fine{font-size:13px;color:var(--muted)}
 /* routes */
-.route h3{margin-top:0;display:flex;align-items:center;gap:8px}
-.route .pill{font-size:13px;padding:2px 10px;border-radius:999px;border:2px solid var(--edge);background:var(--yellow);color:#2B2140}
+.route h3{margin-top:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.route .pill{white-space:nowrap;flex:none;font-size:13px;padding:2px 10px;border-radius:999px;border:2px solid var(--edge);background:var(--yellow);color:#2B2140}
 .route ul{padding-left:22px;margin:8px 0}
 /* steps */
 .task{border:4px solid var(--edge);border-radius:22px;background:var(--card);box-shadow:0 6px 0 var(--edge);margin-top:22px;overflow:hidden}
@@ -118,7 +118,7 @@ th{font-weight:900;font-size:14px;color:var(--muted)}
 .prompt mark{background:#5B3FA8;color:#FFE98A;border-radius:4px;padding:0 3px}
 .copy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border:2px solid #F4EEFF;border-radius:10px;background:transparent;color:#F4EEFF;font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
 .copy.ok{background:var(--green);border-color:var(--green)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--soft);border:1.5px solid color-mix(in srgb,var(--edge) 25%,transparent);border-radius:6px;padding:1px 6px}
+code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--soft);border:1.5px solid color-mix(in srgb,var(--edge) 25%,transparent);border-radius:6px;padding:1px 6px}
 pre.sh{background:light-dark(#1E1A2E,#0E0B1C);color:#DDE6FF;border-radius:14px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:10px 0;border:3px solid var(--edge)}
 .expect{border-left:6px solid var(--green);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
 .warn{border-left:6px solid var(--red);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
@@ -137,6 +137,15 @@ figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 .prog{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;font-size:15px}
 .bar{flex:0 1 260px;height:14px;border:3px solid var(--edge);border-radius:999px;background:var(--card);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#9BE07A);transition:width .3s}
+.rsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px;font-weight:700;font-size:15px}
+.rsel button{min-height:42px;padding:0 16px;border:3px solid var(--edge);border-radius:999px;background:var(--card);color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.rsel button[aria-pressed="true"]{background:var(--purple);color:#fff}
+.rb{border:3px dashed color-mix(in srgb,var(--edge) 35%,transparent);border-radius:16px;padding:4px 14px 6px;margin:14px 0}
+.rb>.rl{display:inline-block;margin:8px 0 0;font-weight:900;font-size:14px;color:#fff;background:var(--purple);border-radius:999px;padding:1px 12px}
+body[data-route="a"] .rb:not(.ra),body[data-route="b"] .rb:not(.rbb),body[data-route="c"] .rb:not(.rc){display:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.tools div{background:var(--soft);border:2px solid color-mix(in srgb,var(--edge) 30%,transparent);border-radius:14px;padding:10px 12px;font-size:15px}
+.tools b{display:block;font-size:16px}
 footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
 .top{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:20;width:52px;height:52px;border-radius:50%;border:3px solid var(--edge);background:var(--yellow);color:#2B2140;
   font:900 22px sans-serif;box-shadow:0 4px 0 var(--edge);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -205,12 +214,12 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
 <!-- 2 -->
 <section class="band" id="s2" data-nav="準備">
   <h2><span class="n">2</span>準備：帳戶同預算</h2>
-  <p class="sub">全部都有免費起步嘅方法，真正要畀錢嘅主要係 AI 助手月費同配音。</p>
+  <p class="sub">全部都有免費起步嘅方法，真正要畀錢嘅主要係配音，同埋（視乎路線）AI 助手月費。</p>
   <div class="card tw">
     <table>
       <thead><tr><th>要開</th><th>做咩用</th><th>費用</th></tr></thead>
       <tbody>
-        <tr><td><b>AI 助手</b><br>Claude（建議）或 Google Antigravity</td><td>寫劇本、寫 spec、檢查畫面、出片</td><td>Claude 要付費方案先用到長時間工作；收費以各自官方網站為準。</td></tr>
+        <tr><td><b>AI 助手</b>（四揀一）<br>Claude、ChatGPT、Gemini、Grok</td><td>寫劇本、寫 spec、檢查畫面；路線 A、B 仲會幫你行指令出片</td><td>網頁版聊天免費都用得（路線 C）；全雲端（路線 A）要 Claude 付費方案；編程代理（路線 B）各家條件唔同，見第 3 節。以官方網站為準。</td></tr>
         <tr><td><b>配音</b><br>MiniMax（建議）</td><td>廣東話旁白，聲音最自然</td><td>按字數收費，見下面計算機</td></tr>
         <tr><td><b>配音（免費）</b><br>Edge TTS</td><td>試玩用，唔使 key</td><td>免費，但聲音較生硬</td></tr>
         <tr><td><b>GitHub</b></td><td>放網站（GitHub Pages）</td><td>免費</td></tr>
@@ -238,28 +247,38 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
 <!-- 3 -->
 <section class="band" id="s3" data-nav="揀路線">
   <h2><span class="n">3</span>揀路線</h2>
-  <p class="sub">兩條路都用同一套入門套件，分別在於程式喺邊度行。</p>
-  <div class="grid2">
+  <p class="sub">三條路都用同一套入門套件，分別在於「邊個行指令」同「喺邊度行」。用開邊個 AI 就揀啱嗰條。</p>
+  <div class="grid3">
     <div class="card route">
-      <h3>A｜雲端 <span class="pill">最易</span></h3>
-      <p>用 <b>Claude 網頁版或手機 app</b>，程式喺 Claude 嘅雲端工作區行，你部電腦乜都唔使裝。</p>
+      <h3>A｜全雲端 <span class="pill">最省事</span></h3>
+      <p><b>只限 Claude</b>（網頁版或手機 app）。程式喺 Claude 嘅雲端工作區行，你部電腦乜都唔使裝。</p>
       <ul>
-        <li>開一個專案，上載入門套件 zip，叫 Claude 解壓同安裝</li>
-        <li>設定 → Capabilities 入面，將 <code>api.minimax.io</code> 加入允許網域，配音先行到</li>
-        <li>成品由 Claude 直接傳俾你下載</li>
-        <li>想用免費 Edge 配音，要再加 <code>speech.platform.bing.com</code></li>
+        <li>上載入門套件 zip，叫 Claude 安裝同出片</li>
+        <li>設定 → Capabilities 將 <code>api.minimax.io</code> 加入允許網域（用免費 Edge 配音就加 <code>speech.platform.bing.com</code>）</li>
+        <li>成品直接傳俾你下載</li>
       </ul>
-      <p class="fine">要用 Claude 付費方案；雲端工作區有時間同網絡限制，長批次要分幾次做。</p>
+      <p class="fine">要 Claude 付費方案。ChatGPT、Gemini、Grok 網頁版嘅程式環境連唔到外面嘅配音服務，所以做唔到全雲端。</p>
     </div>
     <div class="card route">
-      <h3>B｜自己電腦 <span class="pill">最自由</span></h3>
-      <p>用 <b>Claude Code</b> 或 <b>Google Antigravity</b> 開入門套件資料夾。AI 會自動讀 <code>AGENTS.md</code> 同流程 skill。</p>
+      <h3>B｜自己電腦 ＋ AI 代理 <span class="pill">最自由</span></h3>
+      <p>喺你部電腦裝一個「編程代理」，佢會自己讀規則、寫檔案、行指令、睇檢查圖。</p>
       <ul>
-        <li>要裝 Python、Node.js、ffmpeg（第 4 節第 1 步有教）</li>
-        <li>出片用你部電腦，冇雲端時間限制</li>
-        <li>上載 YouTube 都喺同一部機做</li>
+        <li><b>Claude</b>：Claude Code</li>
+        <li><b>ChatGPT</b>：Codex（ChatGPT 帳戶登入）</li>
+        <li><b>Gemini</b>：Google Antigravity 或 Gemini CLI</li>
+        <li><b>Grok</b>：Grok Build（要 SuperGrok 或 X Premium+）</li>
       </ul>
-      <p class="fine">Windows、Mac 都得；第一次安裝大約 15–30 分鐘。</p>
+      <p class="fine">要裝 Python、Node.js、ffmpeg；第一次大約 15–30 分鐘。各工具免費額度同訂閱要求會變，以官方為準。</p>
+    </div>
+    <div class="card route">
+      <h3>C｜網頁版 ＋ 自己行指令 <span class="pill">最多人用到</span></h3>
+      <p><b>ChatGPT、Gemini、Grok、Claude 網頁版都得</b>。AI 喺對話寫劇本同 spec，你複製存檔，自己行指令，再將檢查圖上載俾 AI 睇。</p>
+      <ul>
+        <li>唔使訂閱編程工具，免費版都試到</li>
+        <li>多啲手作：每條片要複製貼上幾次</li>
+        <li>同樣要裝 Python、Node.js、ffmpeg</li>
+      </ul>
+      <p class="fine">適合想先試幾條、或者主要用 ChatGPT／Gemini／Grok 嘅朋友。</p>
     </div>
   </div>
 </section>
@@ -268,14 +287,44 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
 <section class="band" id="s4" data-nav="逐步實作">
   <h2><span class="n">4</span>逐步實作</h2>
   <p class="sub">每步有一段可以直接複製嘅指示（Prompt），貼俾你嘅 AI 助手。<mark style="background:var(--yellow);color:#2B2140;border-radius:4px;padding:0 4px">黃底字</mark>換成你自己嘅內容。做完剔一剔，進度會記住。</p>
+  <div class="rsel" role="group" aria-label="揀路線">只顯示：<button data-r="all" aria-pressed="true">全部</button><button data-r="a" aria-pressed="false">A 全雲端</button><button data-r="b" aria-pressed="false">B 自己電腦 ＋ AI 代理</button><button data-r="c" aria-pressed="false">C 網頁版</button></div>
 
   <details class="task" data-id="t1" open>
     <summary><span class="k"><span>1</span></span><span class="t">安裝入門套件</span><span class="ar">▶</span></summary>
     <div class="body">
-      <p><b>路線 A（雲端）</b>：喺 Claude 開新對話，上載下載咗嘅 <code>reel-howto-main.zip</code>，然後貼：</p>
+      <div class="rb ra"><span class="rl">路線 A｜Claude 全雲端</span>
+      <p>喺 Claude 開新對話，上載下載咗嘅 <code>reel-howto-main.zip</code>，然後貼：</p>
       <div class="prompt"><span class="lab">Prompt</span>
 請解壓我上載嘅 reel-howto-main.zip，入去 starter 資料夾，先讀 AGENTS.md 同 .agents/skills/reel-maker/SKILL.md，然後行 python setup.py 安裝。完成之後行 python reel.py qa specs/demand_law.py，俾我睇檢查圖。</div>
-      <p><b>路線 B（自己電腦）</b>：先裝 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>、<a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 同 ffmpeg（Mac：<code>brew install ffmpeg</code>；Windows：<code>winget install ffmpeg</code>），解壓套件，用 Claude Code 或 Antigravity 開 <code>starter</code> 資料夾，再貼同一段 Prompt（唔使講解壓）。</p>
+      </div>
+      <div class="rb rbb rc"><span class="rl">路線 B、C｜先喺自己電腦裝好基本軟件</span>
+      <ol>
+        <li>裝 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>（Windows 安裝時剔「Add python.exe to PATH」）同 <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a>（揀 LTS）。</li>
+        <li>裝 ffmpeg：Mac 開「終端機」打 <code>brew install ffmpeg</code>；Windows 開「命令提示字元」打 <code>winget install ffmpeg</code>。裝完關咗個視窗再開過。</li>
+        <li>解壓入門套件。</li>
+      </ol>
+      </div>
+      <div class="rb rbb"><span class="rl">路線 B｜裝一個 AI 代理，用佢開 starter 資料夾</span>
+      <div class="tools">
+        <div><b>Claude Code</b>跟 Anthropic 官方安裝，喺 <code>starter</code> 資料夾打 <code>claude</code></div>
+        <div><b>Codex（ChatGPT）</b><code>npm i -g @openai/codex</code>，喺 <code>starter</code> 打 <code>codex</code>，用 ChatGPT 帳戶登入</div>
+        <div><b>Antigravity（Gemini）</b>下載 Antigravity，File → Open Folder 揀 <code>starter</code></div>
+        <div><b>Gemini CLI</b><code>npm i -g @google/gemini-cli</code>，喺 <code>starter</code> 打 <code>gemini</code>，用 Google 帳戶登入</div>
+        <div><b>Grok Build</b><code>npm i -g @xai-official/grok</code>，喺 <code>starter</code> 打 <code>grok</code></div>
+      </div>
+      <p>開好之後貼：</p>
+      <div class="prompt"><span class="lab">Prompt</span>
+請先讀呢個資料夾嘅 AGENTS.md 同 .agents/skills/reel-maker/SKILL.md，之後每一步都要跟。然後行 python setup.py 安裝，完成之後行 python reel.py qa specs/demand_law.py，打開檢查圖話我知見到乜。</div>
+      </div>
+      <div class="rb rc"><span class="rl">路線 C｜自己行安裝，再教識網頁版 AI</span>
+      <p>喺 <code>starter</code> 資料夾開終端機（Windows：喺資料夾網址列打 <code>cmd</code> 再撳 Enter），逐句打：</p>
+      <pre class="sh">python setup.py
+python reel.py qa specs/demand_law.py</pre>
+      <p>打開 <code>projects/demand_law/build/qa_sheet.png</code> 見到檢查圖就成功。然後喺 ChatGPT、Gemini 或 Grok 開新對話，上載三個檔：<code>AGENTS.md</code>、<code>.agents/skills/reel-maker/SKILL.md</code>、<code>specs/demand_law.py</code>，貼：</p>
+      <div class="prompt"><span class="lab">Prompt</span>
+我想同你合作做「一條片睇明」溫書短片。我上載咗三個檔：AGENTS.md（規則）、SKILL.md（製作流程同 spec 寫法）、demand_law.py（spec 範例）。你冇辦法喺我部電腦行指令，所以分工係：你負責寫劇本同 spec（每次俾我完整檔案，我複製存檔），我負責行指令，再將結果同檢查圖上載俾你睇。請讀完三個檔，用幾句總結規則同 spec 結構，答我「明白」。</div>
+      <p class="fine">Windows 唔得就試 <code>py</code> 代替 <code>python</code>；Mac 可能要打 <code>python3</code>。<code>.agents</code> 係隱藏資料夾：Mac 喺 Finder 按 Cmd + Shift + . 顯示；Windows 喺檔案總管「檢視」剔「隱藏的項目」。</p>
+      </div>
       <div class="warn"><b>⚠ 配音 key 自己填</b>用 MiniMax 就自己打開 <code>starter/.env</code>，喺 <code>MM_KEY=</code> 後面貼 key。唔好將 key 貼喺對話入面，亦唔好上載 <code>.env</code> 去 GitHub。想先免費試，將 <code>TTS_ENGINE=minimax</code> 改做 <code>edge</code>。</div>
       <div class="expect"><b>✓ 預期結果</b>見到一張排滿 20 幾格畫面嘅檢查圖，係「需求定律」示範片每句完結嗰格。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
@@ -288,6 +337,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
       <div class="prompt"><span class="lab">Prompt</span>
 我想為<mark>【科目，例如 DSE 經濟】</mark>做「一條片睇明」溫書短片。請對照現行官方課程（例如教育局課程及評估指引），列出課題地圖：每條有編號、課題名、建議格式（8 款入面揀），按課程次序分批，每批 8 條。唔肯定嘅課程內容請上網查。先俾我睇清單，唔好寫劇本。</div>
       <div class="expect"><b>✓ 預期結果</b>一張課題表。你負責刪、加、改次序，覺得 OK 先講「確認」。</div>
+      <div class="rb rc"><span class="rl">路線 C</span><p>同一段 Prompt 照用。網頁版有上網功能就開埋，等佢查到最新課程。</p></div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
   </details>
@@ -304,6 +354,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
         <li>旁白係咪自然廣東話、唔好太書面</li>
       </ul>
       <div class="expect"><b>✓ 預期結果</b>一份劇本檔。有要改就直接講，例如「第 3 條例子換做港鐵」；改好講「確認」。</div>
+      <div class="rb rc"><span class="rl">路線 C</span><p>網頁版唔可以直接存檔：將 Prompt 入面「存去 plans/」改做「直接喺對話寫出嚟」，確認後自己複製存做 <code>plans/劇本.md</code> 留底。如果網頁版冇得行 Python，就叫佢「列出計算步驟俾我核對」。</p></div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
   </details>
@@ -313,6 +364,15 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
     <div class="body">
       <div class="prompt"><span class="lab">Prompt</span>
 劇本確認。請逐條寫 spec（參考 specs/demand_law.py），然後行 python reel.py qa，自己打開每條嘅 qa_sheet.png 檢查：出界、重疊、字太細、被字幕擋（y 1360–1530）、被手機介面擋（y 大過 1550）。執好再行 qa，直至乾淨，最後俾我睇檢查圖同每條估計長度。</div>
+      <div class="rb rc"><span class="rl">路線 C｜一條一條嚟</span>
+      <div class="prompt"><span class="lab">Prompt ①</span>
+劇本確認。請寫第 1 條（<mark>【課題】</mark>）嘅 spec，格式跟 demand_law.py，slug 用英文細楷。一次過俾我成個 .py 檔案，唔好省略任何部分。</div>
+      <p>將佢俾嘅內容存做 <code>specs/slug名.py</code>（用記事本或者 VS Code，編碼揀 UTF-8），行：</p>
+      <pre class="sh">python reel.py qa specs/slug名.py</pre>
+      <p>出錯就將錯誤訊息成段貼返俾 AI。冇錯就上載 <code>projects/slug名/build/qa_sheet.png</code>：</p>
+      <div class="prompt"><span class="lab">Prompt ②</span>
+呢張係檢查圖，每格係每句旁白完結嗰一刻。請逐格檢查：出界、重疊、字太細、被字幕擋（y 1360–1530）、被手機介面擋（y 大過 1550）。有問題就俾我改好嘅完整 spec；冇問題就答「可以出片」。</div>
+      </div>
       <figure><img src="assets/qa_sheet.jpg" alt="QA 檢查圖：示範片每句完結嗰格排成一張圖" loading="lazy"><figcaption>QA 檢查圖：每句旁白完結嗰格截一張，一眼睇晒成條片。呢步唔使配音，免費。</figcaption></figure>
       <div class="expect"><b>✓ 預期結果</b>每條一張乾淨嘅檢查圖，長度 80–110 秒。你自己都望一望，有唔啱眼嘅就講。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
@@ -324,6 +384,11 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
     <div class="body">
       <div class="prompt"><span class="lab">Prompt</span>
 請逐條出片（python reel.py render），每條完成後行 python reel.py check 檢查抽格圖同字幕，再用 python reel.py deliver 放去 output/，檔名用課題名。交付時講每條長度，同埋要我聽嘅讀音（英文縮寫、符號、數字）。</div>
+      <div class="rb rc"><span class="rl">路線 C｜自己行</span>
+      <pre class="sh">python reel.py render slug名
+python reel.py check slug名
+python reel.py deliver slug名 "課題名"</pre>
+      <p>上載 <code>check</code> 出嘅檢查圖同 <code>final.srt</code> 字幕俾 AI，叫佢「檢查成品同列出要我聽嘅讀音」。</p></div>
       <div class="expect"><b>✓ 預期結果</b><code>output/課題名/</code> 入面有 MP4、SRT 字幕同封面。每條約 4–5 分鐘出好。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
@@ -338,6 +403,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
 1. <mark>0:42</mark> 嗰句「<mark>Qd</mark>」讀錯，應該讀「<mark>Q D</mark>」，請加入 say_map
 2. <mark>1:10</mark> 嗰張圖嘅<mark>標籤</mark>出界
 改好之後只重出呢一條。</div>
+      <div class="rb rc"><span class="rl">路線 C</span><p>將最後一句改做「請俾我改好嘅完整 spec」，存檔後自己再行 <code>python reel.py qa</code> 同 <code>render</code>。</p></div>
       <div class="expect"><b>✓ 預期結果</b>只會重做有改嘅句子嘅配音，其餘用番之前嘅錄音，慳錢慳時間。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
@@ -357,6 +423,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
     <div class="body">
       <div class="prompt"><span class="lab">Prompt</span>
 請更新 site/config.json：網站名「<mark>一條片睇明 DSE 經濟</mark>」、署名「<mark>你的名字同連結</mark>」、網址「<mark>https://你的帳戶.github.io/你的repo/</mark>」、預計總條數 <mark>40</mark>，並將已出嘅片加入 videos（slug、編號、課題、格式、章節、開場問題）。然後行 python reel.py site，俾我睇網站截圖。</div>
+      <div class="rb rc"><span class="rl">路線 C</span><p>上載 <code>site/config.json</code> 俾 AI，用同一段 Prompt，但叫佢「俾我改好嘅完整 config.json」。存檔後自己行 <code>python reel.py site</code>，用瀏覽器開 <code>site_out/index.html</code> 睇。</p></div>
       <div class="expect"><b>✓ 預期結果</b><code>site_out/</code> 資料夾，入面有 <code>index.html</code> 同壓縮咗嘅影片（每條約 3 MB）。</div>
       <label class="chk"><input type="checkbox">完成呢步</label>
     </div>
@@ -427,7 +494,7 @@ footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
       <tbody>
         <tr><td><code>reel.py</code></td><td>一個指令行晒流程：qa、render、check、deliver、site、meta</td></tr>
         <tr><td><code>setup.py</code></td><td>一次性安裝（Mac、Windows、Linux 通用）</td></tr>
-        <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Antigravity 會自動讀）</td></tr>
+        <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Codex、Antigravity 會自動讀；Gemini CLI 讀內容一樣嘅 <code>GEMINI.md</code>）</td></tr>
         <tr><td><code>.agents/skills/reel-maker/</code></td><td>完整製作流程（skill），亦可以壓縮上載去 Claude</td></tr>
         <tr><td><code>specs/</code></td><td>示範 spec：經濟「需求定律」、物理「v-t 圖」</td></tr>
         <tr><td><code>site/</code></td><td>網站範本同設定</td></tr>
@@ -495,6 +562,10 @@ const upd=()=>{let d=0;tasks.forEach(t=>{const on=t.querySelector(".chk input").
 tasks.forEach(t=>{const cb=t.querySelector(".chk input");cb.checked=!!saved[t.dataset.id];
   cb.addEventListener("change",()=>{saved[t.dataset.id]=cb.checked;store.set("reelhowto-done",saved);upd();if(cb.checked){t.open=false;const nx=tasks[tasks.indexOf(t)+1];if(nx)nx.open=true}})});
 upd();
+/* route */
+const rbtn=[...document.querySelectorAll(".rsel button")];
+const setR=r=>{document.body.dataset.route=r;rbtn.forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===r));store.set("reelhowto-route",r)};
+rbtn.forEach(b=>b.addEventListener("click",()=>setR(b.dataset.r)));setR(store.get("reelhowto-route")||"all");
 /* top */
 const top=$("top");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>900),{passive:true});top.addEventListener("click",()=>scrollTo({top:0}));
 }
