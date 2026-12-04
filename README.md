@@ -1,6 +1,7 @@
 # 一條片睇明：用 AI 做溫書短片（教學 + 入門套件）
 
 - 📖 教學網站：<https://wongsir1011.github.io/reel-howto/>
+- 📄 手把手 PDF（由開帳號到網站更新，Windows + Antigravity）：[`pdf/reel-howto-guide.pdf`](pdf/reel-howto-guide.pdf)
 - 🧰 入門套件：[`starter/`](starter/)（MIT 開源）
 - 🎬 示範成品：[一條片睇明 DSE 物理](https://wongsir1011.github.io/dse-physics/)
 
