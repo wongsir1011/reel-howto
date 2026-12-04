@@ -1,0 +1,37 @@
+{
+ "defaults": {
+  "privacy": "public",
+  "categoryId": "27",
+  "language": "zh-HK",
+  "madeForKids": false,
+  "syntheticMedia": false
+ },
+ "playlist": {
+  "title": "一條片睇明 示範科目",
+  "description": "每條片 90 秒左右：廣東話旁白、真實數據畫嘅圖表，每部分完結有「截圖溫書」字卡。撳封面放大播放，撳「下載影片」存落裝置。"
+ },
+ "videos": [
+  {
+   "code": "E1",
+   "file": "需求定律.mp4",
+   "title": "需求定律｜減價點解會多人買？｜一條片睇明 示範科目 E1",
+   "description": "減價點解會多人買？\n\n【需求定律】示範：經濟\n▸ 睇曲線\n▸ 沿線移動 vs 整條移位\n▸ 避陷阱\n\n📌 重點總結\n1. 價格 ↓ → 需求量 ↑\n2. 價格：沿線移動\n3. 減價 → 需求量增加\n\n全部影片：https://你的帳戶.github.io/你的repo/\n\n#一條片睇明 #溫書",
+   "tags": [
+    "溫書",
+    "一條片睇明",
+    "需求定律"
+   ]
+  },
+  {
+   "code": "P1",
+   "file": "v-t 圖.mp4",
+   "title": "v-t 圖｜斜率、面積點樣睇？｜一條片睇明 示範科目 P1",
+   "description": "斜率、面積點樣睇？\n\n【v-t 圖】示範：物理\n▸ 睇斜率\n▸ 睇面積\n▸ 避陷阱\n\n📌 重點總結\n1. 斜率 ＝ 加速度\n2. 面積 ＝ 位移\n3. 避陷阱：s-t ≠ v-t\n\n全部影片：https://你的帳戶.github.io/你的repo/\n\n#一條片睇明 #溫書",
+   "tags": [
+    "溫書",
+    "一條片睇明",
+    "v-t 圖"
+   ]
+  }
+ ]
+}

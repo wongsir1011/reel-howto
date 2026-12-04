@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 做溫書短片｜一條片睇明 製作教學</title>
+<meta name="description" content="手把手教你用 AI 助手製作「一條片睇明」式 9:16 廣東話溫書短片，再砌成影片網站。附免費開源入門套件。">
+<meta property="og:title" content="用 AI 做溫書短片｜一條片睇明 製作教學">
+<meta property="og:description" content="唔係 AI 生成影片，係 AI 寫程式逐格畫出嚟：公式、圖表、數字全部準確。附免費入門套件。">
+<meta property="og:image" content="https://wongsir1011.github.io/reel-howto/assets/site_desk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#E4F3FF,#141127);--bg2:light-dark(#FFF3C4,#1E1838);
+  --ink:light-dark(#2B2140,#F4EEFF);--muted:light-dark(#5A5170,#B9AED6);
+  --card:light-dark(#FFFFFF,#2A2148);--edge:light-dark(#2B2140,#0B0716);--soft:light-dark(#F6F2FF,#221B3E);
+  --red:#E2483D;--green:#3FAE6B;--blue:#4A6FD8;--yellow:#FFD84D;--purple:#5B3FA8;
+  --link:light-dark(#2C4FB8,#9DB6FF)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed}
+a{color:var(--link);text-underline-offset:3px}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1040px;margin:0 auto}
+h1{font:900 clamp(34px,6.4vw,60px)/1.08 "Noto Sans TC",sans-serif;margin:16px 0 12px;text-wrap:balance}
+h1 em{font-style:normal;font-family:"Noto Serif TC",serif;color:var(--red)}
+h2{font:900 clamp(26px,4vw,34px)/1.2 "Noto Sans TC",sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:12px;scroll-margin-top:80px;text-wrap:balance}
+h2 .n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);font-size:22px}
+h3{font:900 21px/1.35 "Noto Sans TC",sans-serif;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:17px}
+p{margin:10px 0}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px;border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge);transform:rotate(-2deg)}
+.lead{font-size:19px;color:var(--muted);max-width:760px}
+.credit{font-size:15px;font-weight:700;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border:3px solid var(--edge);border-radius:16px;box-shadow:0 5px 0 var(--edge);
+  font:900 17px "Noto Sans TC",sans-serif;text-decoration:none;color:#fff;background:var(--green);cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:active{translate:0 3px;box-shadow:0 2px 0 var(--edge)}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.card{background:var(--card);border:4px solid var(--edge);border-radius:24px;box-shadow:0 8px 0 var(--edge);padding:20px 22px}
+.card+.card{margin-top:22px}
+.grid2>.card,.vs>.card,.pit>.card,.grid3>.card{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--edge)}
+.nav .in{max-width:1040px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.chip{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--edge);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;
+  white-space:nowrap;box-shadow:0 3px 0 var(--edge);min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip b{color:var(--red)}
+.chip.on{background:var(--red);color:#fff}.chip.on b{color:#FFE3D8}
+.chip .ok{display:none;color:var(--green)}.chip.done .ok{display:inline}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vid{position:relative;aspect-ratio:9/16;border:4px solid var(--edge);border-radius:20px;overflow:hidden;background:#000;box-shadow:0 6px 0 var(--edge);cursor:pointer;padding:0;display:block;width:100%}
+.vid img,.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .pl{position:absolute;left:50%;bottom:14%;translate:-50% 0;width:56px;height:56px;border-radius:50%;background:var(--red);border:4px solid #2B2140;box-shadow:0 4px 0 #2B2140}
+.vid .pl::after{content:"";position:absolute;left:21px;top:13px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vcap{text-align:center;font-weight:700;font-size:14px;margin-top:8px;color:var(--muted)}
+@media(max-width:700px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* compare */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs .card h3{margin-top:0}
+.bad{border-color:var(--edge);background:light-dark(#FFF0EE,#3A1E2A)}
+.good{background:light-dark(#EEFAF2,#1B3328)}
+.mock{height:170px;border-radius:14px;border:3px solid var(--edge);margin:10px 0;position:relative;overflow:hidden;background:#FFFDF4}
+.mock.glitch{background:linear-gradient(160deg,#ffe3d8,#e4dcff);filter:blur(.6px)}
+.mock span{position:absolute;font-weight:900;color:#2B2140}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.step{border:3px solid var(--edge);border-radius:16px;background:var(--card);padding:12px 8px;text-align:center;cursor:pointer;box-shadow:0 4px 0 var(--edge);font:inherit;color:inherit;position:relative}
+.step i{display:block;font-style:normal;font-size:28px;line-height:1.2}
+.step b{display:block;font-size:15px;line-height:1.3}
+.step small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.step[aria-pressed="true"]{background:var(--yellow);color:#2B2140}.step[aria-pressed="true"] small{color:#5A5170}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;translate:0 -50%;font-weight:900;color:var(--muted);font-size:16px;z-index:1}
+.pinfo{margin-top:14px;min-height:96px}
+@media(max-width:760px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3)::after{display:none}}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px dashed color-mix(in srgb,var(--edge) 25%,transparent);vertical-align:top}
+th{font-weight:900;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto}
+/* calc */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
+.calc label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.calc input,.calc select{height:46px;border:3px solid var(--edge);border-radius:12px;background:var(--soft);color:var(--ink);font:700 18px "Noto Sans TC",sans-serif;padding:0 12px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.res div{background:var(--soft);border:3px solid var(--edge);border-radius:16px;padding:10px 14px}
+.res b{display:block;font:900 26px "Noto Sans TC",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.res span{font-size:13px;color:var(--muted);font-weight:700}
+.fine{font-size:13px;color:var(--muted)}
+/* routes */
+.route h3{margin-top:0;display:flex;align-items:center;gap:8px}
+.route .pill{font-size:13px;padding:2px 10px;border-radius:999px;border:2px solid var(--edge);background:var(--yellow);color:#2B2140}
+.route ul{padding-left:22px;margin:8px 0}
+/* steps */
+.task{border:4px solid var(--edge);border-radius:22px;background:var(--card);box-shadow:0 6px 0 var(--edge);margin-top:22px;overflow:hidden}
+.task summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;font:900 19px/1.35 "Noto Sans TC",sans-serif}
+.task summary::-webkit-details-marker{display:none}
+.task summary .k{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;border:3px solid var(--edge);font-size:17px}
+.task summary .t{flex:1}
+.task summary .ar{flex:none;transition:transform .2s;font-size:18px;color:var(--muted)}
+.task[open] summary .ar{transform:rotate(90deg)}
+.task .body{padding:0 20px 18px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;margin-top:12px;min-height:44px}
+.chk input{width:24px;height:24px;accent-color:var(--green)}
+.task.done summary .k{background:var(--green)}
+.task.done summary .k::before{content:"✓"}.task.done summary .k span{display:none}
+/* prompt */
+.prompt{position:relative;background:light-dark(#1E1A2E,#0E0B1C);color:#F4EEFF;border:3px solid var(--edge);border-radius:16px;padding:16px 16px 16px;margin:12px 0;
+  font:500 15px/1.75 "Noto Sans TC",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+.prompt .lab{display:inline-block;font-size:12px;font-weight:900;color:#2B2140;background:var(--yellow);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.prompt mark{background:#5B3FA8;color:#FFE98A;border-radius:4px;padding:0 3px}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border:2px solid #F4EEFF;border-radius:10px;background:transparent;color:#F4EEFF;font:700 14px "Noto Sans TC",sans-serif;cursor:pointer}
+.copy.ok{background:var(--green);border-color:var(--green)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--soft);border:1.5px solid color-mix(in srgb,var(--edge) 25%,transparent);border-radius:6px;padding:1px 6px}
+pre.sh{background:light-dark(#1E1A2E,#0E0B1C);color:#DDE6FF;border-radius:14px;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:10px 0;border:3px solid var(--edge)}
+.expect{border-left:6px solid var(--green);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
+.warn{border-left:6px solid var(--red);background:var(--soft);border-radius:0 14px 14px 0;padding:10px 14px;margin:12px 0;font-size:16px}
+.expect b,.warn b{display:block;font-size:14px}
+figure{margin:14px 0}
+figure img{width:100%;height:auto;border:3px solid var(--edge);border-radius:16px;display:block;background:#fff}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+@media(max-width:640px){.shots{grid-template-columns:1fr}}
+/* pitfalls */
+.pit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pit .card{padding:16px 18px}
+.pit h3{margin:0 0 6px;font-size:18px}
+.pit p{margin:4px 0;font-size:16px}
+/* progress */
+.prog{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;font-size:15px}
+.bar{flex:0 1 260px;height:14px;border:3px solid var(--edge);border-radius:999px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#9BE07A);transition:width .3s}
+footer{text-align:center;color:var(--muted);font-size:15px;padding-bottom:60px}
+.top{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:20;width:52px;height:52px;border-radius:50%;border:3px solid var(--edge);background:var(--yellow);color:#2B2140;
+  font:900 22px sans-serif;box-shadow:0 4px 0 var(--edge);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="章節"><div class="in" id="chips"></div></nav>
+
+<header class="band">
+  <span class="tag">AI 實作教學</span>
+  <h1>用 AI 做<br><em>溫書短片</em>同影片網站</h1>
+  <p class="lead">「一條片睇明 DSE 物理」100 條片點樣做出嚟？呢度一步步教你，用 AI 助手為你自己嘅科目出片、砌網站、上 YouTube。唔識寫程式都得，入門套件免費開源。</p>
+  <p class="credit">由 <a href="https://www.facebook.com/groups/hongkongai" target="_blank" rel="noopener">香港人工智能關注組</a>、<a href="https://www.facebook.com/groups/ricewith2sides" target="_blank" rel="noopener">香港兩餸飯關注組</a>版主 <a href="https://www.facebook.com/adminAndrewwong/" target="_blank" rel="noopener">Andrew</a> 製作</p>
+  <div class="btns">
+    <a class="btn" href="https://github.com/wongsir1011/reel-howto/archive/refs/heads/main.zip">⬇ 下載入門套件</a>
+    <a class="btn alt" href="#s0">由頭睇起</a>
+  </div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">進度 0 / 0</span></div>
+</header>
+
+<main>
+<!-- 0 -->
+<section class="band" id="s0" data-nav="成品">
+  <h2><span class="n">0</span>先睇成品</h2>
+  <p class="sub">每條 90 秒左右：廣東話旁白、真實數據畫嘅圖表、每部分完結有「截圖溫書」字卡。</p>
+  <div class="vids">
+    <div><button class="vid" data-yt="93sDEhH-6PU" aria-label="播放：v-t 圖"><img src="assets/f3.jpg" alt="《v-t 圖》封面" loading="lazy"><span class="pl"></span></button><p class="vcap">物理：v-t 圖</p></div>
+    <div><button class="vid" data-yt="uowA6vrXinY" aria-label="播放：拋體運動"><img src="assets/f16.jpg" alt="《拋體運動》封面" loading="lazy"><span class="pl"></span></button><p class="vcap">物理：拋體運動</p></div>
+    <div><button class="vid" data-yt="aEwUP985w98" aria-label="播放：比熱容"><img src="assets/h2.jpg" alt="《比熱容》封面" loading="lazy"><span class="pl"></span></button><p class="vcap">物理：比熱容</p></div>
+    <div><button class="vid" data-mp4="assets/demo.mp4" aria-label="播放：需求定律（套件示範）"><img src="assets/demo.jpg" alt="《需求定律》封面" loading="lazy"><span class="pl"></span></button><p class="vcap">經濟：需求定律（套件示範）</p></div>
+  </div>
+  <p>完整 100 條：<a href="https://wongsir1011.github.io/dse-physics/" target="_blank" rel="noopener">一條片睇明 DSE 物理</a>。第四條「需求定律」係入門套件附帶嘅示範，用嚟證明換科目一樣用得。</p>
+</section>
+
+<!-- 1 -->
+<section class="band" id="s1" data-nav="原理">
+  <h2><span class="n">1</span>原理：唔係 AI 生成影片</h2>
+  <p class="sub">最多人誤會呢點。搞清楚佢，就明白點解呢個方法啱溫書。</p>
+  <div class="vs">
+    <div class="card bad">
+      <h3>✗ AI 生成影片（Sora、Veo 嗰類）</h3>
+      <div class="mock glitch" aria-hidden="true"><span style="left:18px;top:20px;font-size:26px;transform:skew(-8deg)">a = Δv/Δ?</span><span style="left:120px;top:80px;font-size:22px;opacity:.6;transform:rotate(9deg)">V-T 圓</span><span style="left:30px;top:118px;font-size:18px;letter-spacing:3px;opacity:.7">2O m s⁻²?</span></div>
+      <p>畫面好靚，但公式、圖表、字成日變形、寫錯。溫書最緊要準確，所以唔適合。</p>
+    </div>
+    <div class="card good">
+      <h3>✓ AI 寫程式，逐格畫出嚟</h3>
+      <div class="mock" aria-hidden="true">
+        <svg viewBox="0 0 300 170" width="100%" height="100%"><g stroke="#2B2140" stroke-width="3" fill="none"><path d="M30 145H285M30 145V15"/></g><path d="M30 145L95 55H210L270 145" stroke="#4A6FD8" stroke-width="5" fill="none"/><text x="150" y="40" font-size="18" font-weight="900" fill="#E2483D" text-anchor="middle" font-family="sans-serif">a = Δv / Δt</text></svg>
+      </div>
+      <p>AI 寫一份「spec」描述每個畫面，程式按真實數據畫圖、用排版引擎出公式，瀏覽器逐格截圖再合成影片。數字可以用程式核對，錯咗都改得番。</p>
+    </div>
+  </div>
+  <h3>成條生產線：撳每一步睇詳情</h3>
+  <div class="pipe" role="group" aria-label="製作流程">
+    <button class="step" data-i="0" aria-pressed="true"><i>📝</i><b>劇本</b><small>AI 寫，你確認</small></button>
+    <button class="step" data-i="1" aria-pressed="false"><i>🧩</i><b>spec</b><small>每條片一個檔</small></button>
+    <button class="step" data-i="2" aria-pressed="false"><i>🎨</i><b>HTML 動畫</b><small>程式畫畫面</small></button>
+    <button class="step" data-i="3" aria-pressed="false"><i>🔍</i><b>QA 檢查</b><small>AI 自己睇圖</small></button>
+    <button class="step" data-i="4" aria-pressed="false"><i>🎙️</i><b>配音字幕</b><small>MiniMax／Edge</small></button>
+    <button class="step" data-i="5" aria-pressed="false"><i>🎬</i><b>出片</b><small>逐格截圖合成</small></button>
+  </div>
+  <div class="card pinfo" id="pinfo" aria-live="polite"></div>
+</section>
+
+<!-- 2 -->
+<section class="band" id="s2" data-nav="準備">
+  <h2><span class="n">2</span>準備：帳戶同預算</h2>
+  <p class="sub">全部都有免費起步嘅方法，真正要畀錢嘅主要係 AI 助手月費同配音。</p>
+  <div class="card tw">
+    <table>
+      <thead><tr><th>要開</th><th>做咩用</th><th>費用</th></tr></thead>
+      <tbody>
+        <tr><td><b>AI 助手</b><br>Claude（建議）或 Google Antigravity</td><td>寫劇本、寫 spec、檢查畫面、出片</td><td>Claude 要付費方案先用到長時間工作；收費以各自官方網站為準。</td></tr>
+        <tr><td><b>配音</b><br>MiniMax（建議）</td><td>廣東話旁白，聲音最自然</td><td>按字數收費，見下面計算機</td></tr>
+        <tr><td><b>配音（免費）</b><br>Edge TTS</td><td>試玩用，唔使 key</td><td>免費，但聲音較生硬</td></tr>
+        <tr><td><b>GitHub</b></td><td>放網站（GitHub Pages）</td><td>免費</td></tr>
+        <tr><td><b>YouTube 頻道</b></td><td>播放、俾人搜尋到</td><td>免費</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>預算計算機（MiniMax 配音）</h3>
+  <div class="card">
+    <div class="calc">
+      <label>打算出幾多條片<input id="cN" type="number" min="1" max="1000" value="30" inputmode="numeric"></label>
+      <label>每條旁白大約幾多字<input id="cC" type="number" min="100" max="2000" value="450" inputmode="numeric"></label>
+      <label>重錄（改讀音）預留<select id="cR"><option value="1.1">少（＋10%）</option><option value="1.3" selected>一般（＋30%）</option><option value="1.6">多（＋60%）</option></select></label>
+    </div>
+    <div class="res">
+      <div><b id="rChars">–</b><span>總字數</span></div>
+      <div><b id="rUSD">–</b><span>配音費（美元）</span></div>
+      <div><b id="rHKD">–</b><span>約港幣</span></div>
+      <div><b id="rTime">–</b><span>出片時間（電腦行）</span></div>
+    </div>
+    <p class="fine">按 MiniMax 官方價 speech-2.8-hd 每百萬字 US$100（2026 年 12 月）、1 美元 ≈ 7.8 港元、每條出片約 5 分鐘估算。實際以 MiniMax 帳單為準；AI 助手月費另計。</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="band" id="s3" data-nav="揀路線">
+  <h2><span class="n">3</span>揀路線</h2>
+  <p class="sub">兩條路都用同一套入門套件，分別在於程式喺邊度行。</p>
+  <div class="grid2">
+    <div class="card route">
+      <h3>A｜雲端 <span class="pill">最易</span></h3>
+      <p>用 <b>Claude 網頁版或手機 app</b>，程式喺 Claude 嘅雲端工作區行，你部電腦乜都唔使裝。</p>
+      <ul>
+        <li>開一個專案，上載入門套件 zip，叫 Claude 解壓同安裝</li>
+        <li>設定 → Capabilities 入面，將 <code>api.minimax.io</code> 加入允許網域，配音先行到</li>
+        <li>成品由 Claude 直接傳俾你下載</li>
+        <li>想用免費 Edge 配音，要再加 <code>speech.platform.bing.com</code></li>
+      </ul>
+      <p class="fine">要用 Claude 付費方案；雲端工作區有時間同網絡限制，長批次要分幾次做。</p>
+    </div>
+    <div class="card route">
+      <h3>B｜自己電腦 <span class="pill">最自由</span></h3>
+      <p>用 <b>Claude Code</b> 或 <b>Google Antigravity</b> 開入門套件資料夾。AI 會自動讀 <code>AGENTS.md</code> 同流程 skill。</p>
+      <ul>
+        <li>要裝 Python、Node.js、ffmpeg（第 4 節第 1 步有教）</li>
+        <li>出片用你部電腦，冇雲端時間限制</li>
+        <li>上載 YouTube 都喺同一部機做</li>
+      </ul>
+      <p class="fine">Windows、Mac 都得；第一次安裝大約 15–30 分鐘。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="band" id="s4" data-nav="逐步實作">
+  <h2><span class="n">4</span>逐步實作</h2>
+  <p class="sub">每步有一段可以直接複製嘅指示（Prompt），貼俾你嘅 AI 助手。<mark style="background:var(--yellow);color:#2B2140;border-radius:4px;padding:0 4px">黃底字</mark>換成你自己嘅內容。做完剔一剔，進度會記住。</p>
+
+  <details class="task" data-id="t1" open>
+    <summary><span class="k"><span>1</span></span><span class="t">安裝入門套件</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <p><b>路線 A（雲端）</b>：喺 Claude 開新對話，上載下載咗嘅 <code>reel-howto-main.zip</code>，然後貼：</p>
+      <div class="prompt"><span class="lab">Prompt</span>
+請解壓我上載嘅 reel-howto-main.zip，入去 starter 資料夾，先讀 AGENTS.md 同 .agents/skills/reel-maker/SKILL.md，然後行 python setup.py 安裝。完成之後行 python reel.py qa specs/demand_law.py，俾我睇檢查圖。</div>
+      <p><b>路線 B（自己電腦）</b>：先裝 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>、<a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 同 ffmpeg（Mac：<code>brew install ffmpeg</code>；Windows：<code>winget install ffmpeg</code>），解壓套件，用 Claude Code 或 Antigravity 開 <code>starter</code> 資料夾，再貼同一段 Prompt（唔使講解壓）。</p>
+      <div class="warn"><b>⚠ 配音 key 自己填</b>用 MiniMax 就自己打開 <code>starter/.env</code>，喺 <code>MM_KEY=</code> 後面貼 key。唔好將 key 貼喺對話入面，亦唔好上載 <code>.env</code> 去 GitHub。想先免費試，將 <code>TTS_ENGINE=minimax</code> 改做 <code>edge</code>。</div>
+      <div class="expect"><b>✓ 預期結果</b>見到一張排滿 20 幾格畫面嘅檢查圖，係「需求定律」示範片每句完結嗰格。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+
+  <details class="task" data-id="t2">
+    <summary><span class="k"><span>2</span></span><span class="t">揀科目，列課題地圖</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+我想為<mark>【科目，例如 DSE 經濟】</mark>做「一條片睇明」溫書短片。請對照現行官方課程（例如教育局課程及評估指引），列出課題地圖：每條有編號、課題名、建議格式（8 款入面揀），按課程次序分批，每批 8 條。唔肯定嘅課程內容請上網查。先俾我睇清單，唔好寫劇本。</div>
+      <div class="expect"><b>✓ 預期結果</b>一張課題表。你負責刪、加、改次序，覺得 OK 先講「確認」。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+
+  <details class="task" data-id="t3">
+    <summary><span class="k"><span>3</span></span><span class="t">寫劇本，你親自確認</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+請寫第一批（<mark>【例如 E1–E8】</mark>）嘅劇本，存去 plans/。每條：開場問題、2–4 個部分（畫面、旁白、字卡）、結尾總結，旁白約 300 字。所有例題數字用 Python 計過，計算寫喺每條頂部。最後列出要試聽嘅讀音。寫完俾我確認。</div>
+      <p>呢步係成個流程最重要嘅人手關卡。睇劇本時留意：</p>
+      <ul>
+        <li>內容同課程啱唔啱、有冇超綱</li>
+        <li>例子係咪學生熟悉（香港生活例子最好）</li>
+        <li>旁白係咪自然廣東話、唔好太書面</li>
+      </ul>
+      <div class="expect"><b>✓ 預期結果</b>一份劇本檔。有要改就直接講，例如「第 3 條例子換做港鐵」；改好講「確認」。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+
+  <details class="task" data-id="t4">
+    <summary><span class="k"><span>4</span></span><span class="t">寫 spec，AI 自己檢查畫面</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+劇本確認。請逐條寫 spec（參考 specs/demand_law.py），然後行 python reel.py qa，自己打開每條嘅 qa_sheet.png 檢查：出界、重疊、字太細、被字幕擋（y 1360–1530）、被手機介面擋（y 大過 1550）。執好再行 qa，直至乾淨，最後俾我睇檢查圖同每條估計長度。</div>
+      <figure><img src="assets/qa_sheet.jpg" alt="QA 檢查圖：示範片每句完結嗰格排成一張圖" loading="lazy"><figcaption>QA 檢查圖：每句旁白完結嗰格截一張，一眼睇晒成條片。呢步唔使配音，免費。</figcaption></figure>
+      <div class="expect"><b>✓ 預期結果</b>每條一張乾淨嘅檢查圖，長度 80–110 秒。你自己都望一望，有唔啱眼嘅就講。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+
+  <details class="task" data-id="t5">
+    <summary><span class="k"><span>5</span></span><span class="t">配音出片</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+請逐條出片（python reel.py render），每條完成後行 python reel.py check 檢查抽格圖同字幕，再用 python reel.py deliver 放去 output/，檔名用課題名。交付時講每條長度，同埋要我聽嘅讀音（英文縮寫、符號、數字）。</div>
+      <div class="expect"><b>✓ 預期結果</b><code>output/課題名/</code> 入面有 MP4、SRT 字幕同封面。每條約 4–5 分鐘出好。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+
+  <details class="task" data-id="t6">
+    <summary><span class="k"><span>6</span></span><span class="t">聽讀音、改錯</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <p>AI 配音間中會讀錯英文縮寫、符號或者多音字。逐條聽一次，記低時間同句子：</p>
+      <div class="prompt"><span class="lab">Prompt</span>
+<mark>【課題】</mark>有兩處要改：
+1. <mark>0:42</mark> 嗰句「<mark>Qd</mark>」讀錯，應該讀「<mark>Q D</mark>」，請加入 say_map
+2. <mark>1:10</mark> 嗰張圖嘅<mark>標籤</mark>出界
+改好之後只重出呢一條。</div>
+      <div class="expect"><b>✓ 預期結果</b>只會重做有改嘅句子嘅配音，其餘用番之前嘅錄音，慳錢慳時間。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+</section>
+
+<!-- 5 -->
+<section class="band" id="s5" data-nav="建網站">
+  <h2><span class="n">5</span>建網站</h2>
+  <p class="sub">網站有導覽列、搜尋、放大播放、下載影片，用 GitHub Pages 免費寄存。</p>
+  <div class="shots">
+    <figure><img src="assets/site_desk.jpg" alt="DSE 物理影片網站電腦版截圖" loading="lazy"><figcaption>電腦版：頂部導覽列，撳封面放大播放</figcaption></figure>
+    <figure><img src="assets/site_mob.jpg" alt="DSE 物理影片網站手機版截圖" loading="lazy"><figcaption>手機版：兩欄排列</figcaption></figure>
+  </div>
+  <details class="task" data-id="t7">
+    <summary><span class="k"><span>7</span></span><span class="t">砌網站</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+請更新 site/config.json：網站名「<mark>一條片睇明 DSE 經濟</mark>」、署名「<mark>你的名字同連結</mark>」、網址「<mark>https://你的帳戶.github.io/你的repo/</mark>」、預計總條數 <mark>40</mark>，並將已出嘅片加入 videos（slug、編號、課題、格式、章節、開場問題）。然後行 python reel.py site，俾我睇網站截圖。</div>
+      <div class="expect"><b>✓ 預期結果</b><code>site_out/</code> 資料夾，入面有 <code>index.html</code> 同壓縮咗嘅影片（每條約 3 MB）。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+  <details class="task" data-id="t8">
+    <summary><span class="k"><span>8</span></span><span class="t">放上 GitHub Pages</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <ol>
+        <li>去 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> 開一個 <b>Public</b> repo，例如 <code>dse-econ</code>。</li>
+        <li>入 repo → <b>Add file</b> → <b>Upload files</b>，將 <code>site_out</code> <em>入面</em>嘅所有嘢（包括 <code>v</code> 資料夾）拖入去 → <b>Commit changes</b>。</li>
+        <li><b>Settings</b> → <b>Pages</b> → Source 揀 <b>Deploy from a branch</b>，Branch 揀 <b>main</b>、<b>/ (root)</b> → Save。</li>
+        <li>等一兩分鐘，網址就係 <code>https://你的帳戶.github.io/dse-econ/</code>。</li>
+      </ol>
+      <div class="warn"><b>⚠ 網頁上載限制</b>經 GitHub 網頁上載每個檔案最大 25 MB，壓縮後嘅片每條約 3 MB，冇問題。片多嘅話分幾次上載；用 Claude Code 或 Antigravity 就可以直接叫 AI 幫你 git push。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+</section>
+
+<!-- 6 -->
+<section class="band" id="s6" data-nav="YouTube">
+  <h2><span class="n">6</span>上 YouTube</h2>
+  <p class="sub">標題、描述、標籤、播放清單全部自動生成，批量上載。</p>
+  <details class="task" data-id="t9">
+    <summary><span class="k"><span>9</span></span><span class="t">生成資料，批量上載</span><span class="ar">▶</span></summary>
+    <div class="body">
+      <div class="prompt"><span class="lab">Prompt</span>
+請行 python reel.py meta 生成 YouTube 標題描述，然後教我點樣跟 youtube/README.md 設定 Google Cloud 同行 upload_youtube.py。</div>
+      <ol>
+        <li>跟 <code>starter/youtube/README.md</code> 開 Google Cloud 專案、啟用 YouTube Data API、下載 <code>client_secret.json</code>（約 10 分鐘，一次性）。</li>
+        <li>喺你自己部電腦行 <code>python upload_youtube.py --dir 影片資料夾 --limit 1</code> 先試一條。</li>
+        <li>冇問題就去掉 <code>--limit 1</code> 上載其餘。新頻道每日上載數量有限，到上限腳本會自動停，第二日再行會續上。</li>
+        <li>將產生嘅 <code>uploaded.json</code> 放入 <code>youtube/</code>，再行 <code>python reel.py site</code>：網站改用 YouTube 播放。</li>
+      </ol>
+      <div class="warn"><b>⚠ 鑰匙唔好外傳</b><code>client_secret.json</code> 同 <code>token.json</code> 等於你頻道嘅鑰匙：唔好上載去 GitHub，亦唔好傳俾 AI。<code>uploaded.json</code> 只有影片 ID，可以放心俾 AI。</div>
+      <label class="chk"><input type="checkbox">完成呢步</label>
+    </div>
+  </details>
+</section>
+
+<!-- 7 -->
+<section class="band" id="s7" data-nav="避坑">
+  <h2><span class="n">7</span>避坑清單</h2>
+  <p class="sub">做咗 100 條片之後，最常遇到嘅問題。</p>
+  <div class="pit">
+    <div class="card"><h3>🔊 讀音錯</h3><p>英文縮寫（v-t、COP）、符號（λ、Δ）、小數同負號最易錯。旁白數字寫中文（「零點八一」），縮寫用 <code>say_map</code> 指定讀法。</p></div>
+    <div class="card"><h3>✍️ 「番」定「返」</h3><p>想字幕統一用「慳番」「講番」，喺規則寫明；AI 好容易混用。</p></div>
+    <div class="card"><h3>🧮 數字唔好靠估</h3><p>叫 AI 每個例題都用 Python 計，計算寫喺 spec 頂部。圖表、旁白、字卡、公式四樣要一致。</p></div>
+    <div class="card"><h3>📐 字出界、重疊</h3><p>長公式、長標籤最常出事。每次一定睇 QA 檢查圖，唔好直接出片。</p></div>
+    <div class="card"><h3>📱 被介面遮住</h3><p>畫面底部 y 1550 以下會俾 IG、YouTube 介面遮，字幕區 1360–1530 唔好放內容。</p></div>
+    <div class="card"><h3>🔑 API key 外洩</h3><p>key 只放 <code>.env</code>，唔好貼喺對話、截圖或者 GitHub。懷疑外洩即刻去 MiniMax 撤銷再開新嘅。</p></div>
+    <div class="card"><h3>📚 版權</h3><p>唔好照抄出版社教科書、補習筆記或者試題原文。用自己嘅例子同說法，引用官方課程就冇問題。</p></div>
+    <div class="card"><h3>🧑‍🏫 人一定要睇</h3><p>AI 唔係次次啱。劇本確認、聽讀音呢兩步唔可以慳，出錯會誤導學生。</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="band" id="s8" data-nav="下載">
+  <h2><span class="n">8</span>下載入門套件</h2>
+  <p class="sub">MIT 開源授權：可以自由使用、修改、商用，保留版權聲明就得。</p>
+  <div class="card">
+    <div class="btns" style="margin-top:0">
+      <a class="btn" href="https://github.com/wongsir1011/reel-howto/archive/refs/heads/main.zip">⬇ 下載 ZIP</a>
+      <a class="btn alt" href="https://github.com/wongsir1011/reel-howto" target="_blank" rel="noopener">GitHub 原始碼 ↗</a>
+    </div>
+    <h3>套件入面有咩</h3>
+    <div class="tw"><table>
+      <tbody>
+        <tr><td><code>reel.py</code></td><td>一個指令行晒流程：qa、render、check、deliver、site、meta</td></tr>
+        <tr><td><code>setup.py</code></td><td>一次性安裝（Mac、Windows、Linux 通用）</td></tr>
+        <tr><td><code>AGENTS.md</code></td><td>俾 AI 助手嘅規則（Claude Code、Antigravity 會自動讀）</td></tr>
+        <tr><td><code>.agents/skills/reel-maker/</code></td><td>完整製作流程（skill），亦可以壓縮上載去 Claude</td></tr>
+        <tr><td><code>specs/</code></td><td>示範 spec：經濟「需求定律」、物理「v-t 圖」</td></tr>
+        <tr><td><code>site/</code></td><td>網站範本同設定</td></tr>
+        <tr><td><code>youtube/</code></td><td>YouTube 資料生成同批量上載</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">做好咗？</h3>
+    <p>歡迎喺 <a href="https://www.facebook.com/groups/hongkongai" target="_blank" rel="noopener">香港人工智能關注組</a> 分享你嘅網站，或者講你遇到咩問題。</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <p>一條片睇明 製作教學｜由 <a href="https://www.facebook.com/groups/hongkongai" target="_blank" rel="noopener">香港人工智能關注組</a>、<a href="https://www.facebook.com/groups/ricewith2sides" target="_blank" rel="noopener">香港兩餸飯關注組</a>版主 <a href="https://www.facebook.com/adminAndrewwong/" target="_blank" rel="noopener">Andrew</a> 製作</p>
+</footer>
+<button class="top" id="top" aria-label="回到頁頂">↑</button>
+
+<script>
+{
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const secs=[...document.querySelectorAll("section[data-nav]")];
+/* nav */
+const chips=document.getElementById("chips");
+chips.innerHTML=secs.map((s,i)=>`<a class="chip" href="#${s.id}" data-s="${s.id}"><b>${i}</b>${s.dataset.nav}<span class="ok">✓</span></a>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.s===e.target.id));
+  chips.querySelector(".chip.on")?.scrollIntoView({block:"nearest",inline:"nearest"})}}),{rootMargin:"-80px 0px -70% 0px"});
+secs.forEach(s=>io.observe(s));
+/* videos */
+document.querySelectorAll(".vid").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.on)return;b.dataset.on=1;
+  if(b.dataset.yt){b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0" title="影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
+  else{const v=document.createElement("video");v.src=b.dataset.mp4;v.controls=true;v.playsInline=true;v.poster=b.querySelector("img").src;b.replaceChildren(v);v.play().catch(()=>{})}
+}));
+/* pipeline */
+const INFO=[
+ ["📝 劇本","AI 對照官方課程寫劇本：開場問題、2–4 個部分、結尾總結，例題數字用 Python 計過。<b>你一定要親自睇過、確認</b>，呢步決定內容質素。"],
+ ["🧩 spec","每條片一個 Python 檔，寫低每句旁白、每個畫面元素（貼紙、公式、數據圖、動畫）喺邊、幾時出現。AI 照住範本寫，你唔使識。"],
+ ["🎨 HTML 動畫","程式將 spec 轉成網頁動畫：數據圖按真實數字畫、公式用 KaTeX 排版、黏土風圖案、字卡。全部係程式畫，所以準確。"],
+ ["🔍 QA 檢查","喺每句旁白完結嗰一刻截一張圖，排成一頁。AI 自己睇呢張圖執出界、重疊、字太細。<b>呢步免費</b>，執乾淨先配音。"],
+ ["🎙️ 配音字幕","每句旁白交俾 MiniMax（或者免費嘅 Edge）讀出嚟，按真實錄音長度對好字幕同畫面時間。讀錯嘅字可以單獨重錄。"],
+ ["🎬 出片","瀏覽器按時間逐格截圖（每秒 30 格），ffmpeg 加埋聲音合成 1080×1920 MP4，同時出 SRT 字幕同封面圖。每條約 4–5 分鐘。"]];
+const pinfo=document.getElementById("pinfo"),steps=[...document.querySelectorAll(".step")];
+const show=i=>{steps.forEach((s,j)=>s.setAttribute("aria-pressed",j==i));pinfo.innerHTML=`<h3 style="margin:0 0 6px">${INFO[i][0]}</h3><p style="margin:0">${INFO[i][1]}</p>`};
+steps.forEach(s=>s.addEventListener("click",()=>show(s.dataset.i)));show(0);
+/* calc */
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString("zh-HK",{maximumFractionDigits:d,minimumFractionDigits:d});
+const calc=()=>{const n=Math.max(0,+$("cN").value||0),c=Math.max(0,+$("cC").value||0),r=+$("cR").value;
+  const chars=n*c*r,usd=chars/1e6*100;$("rChars").textContent=fmt(Math.round(chars));
+  $("rUSD").textContent="US$"+fmt(usd,usd<10?2:0);$("rHKD").textContent="HK$"+fmt(usd*7.8,usd*7.8<10?1:0);
+  const mins=n*5*r;$("rTime").textContent=mins<60?fmt(mins)+" 分鐘":fmt(mins/60,1)+" 小時"};
+["cN","cC","cR"].forEach(id=>$(id).addEventListener("input",calc));calc();
+/* copy */
+document.querySelectorAll(".prompt").forEach(p=>{const b=document.createElement("button");b.className="copy";b.type="button";b.textContent="複製";
+  b.addEventListener("click",async()=>{const t=[...p.childNodes].filter(n=>!(n.classList&&(n.classList.contains("lab")||n.classList.contains("copy")))).map(n=>n.textContent).join("").trim();
+    try{await navigator.clipboard.writeText(t)}catch{const ta=document.createElement("textarea");ta.value=t;document.body.append(ta);ta.select();try{document.execCommand("copy")}catch{}ta.remove()}
+    b.textContent="已複製 ✓";b.classList.add("ok");setTimeout(()=>{b.textContent="複製";b.classList.remove("ok")},1600)});p.append(b)});
+/* progress */
+const tasks=[...document.querySelectorAll(".task")],saved=store.get("reelhowto-done")||{};
+const upd=()=>{let d=0;tasks.forEach(t=>{const on=t.querySelector(".chk input").checked;t.classList.toggle("done",on);if(on)d++});
+  $("pbar").style.width=(100*d/tasks.length)+"%";$("ptxt").textContent=`進度 ${d} / ${tasks.length}`;
+  secs.forEach(s=>{const ts=[...s.querySelectorAll(".task")];chips.querySelector(`[data-s="${s.id}"]`).classList.toggle("done",ts.length>0&&ts.every(t=>t.classList.contains("done")))})};
+tasks.forEach(t=>{const cb=t.querySelector(".chk input");cb.checked=!!saved[t.dataset.id];
+  cb.addEventListener("change",()=>{saved[t.dataset.id]=cb.checked;store.set("reelhowto-done",saved);upd();if(cb.checked){t.open=false;const nx=tasks[tasks.indexOf(t)+1];if(nx)nx.open=true}})});
+upd();
+/* top */
+const top=$("top");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>900),{passive:true});top.addEventListener("click",()=>scrollTo({top:0}));
+}
+</script>
+</body>
+</html>

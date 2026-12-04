@@ -1,0 +1,116 @@
+@font-face { font-family: HKBlack; src: url(../fonts/hk-sans-black.woff2) format('woff2'), local('Noto Sans CJK HK Black'), local('Microsoft JhengHei Bold'); }
+@font-face { font-family: HKBold;  src: url(../fonts/hk-sans-bold.woff2) format('woff2'), local('Noto Sans CJK HK Bold'), local('Microsoft JhengHei'); }
+@font-face { font-family: HKSerif; src: url(../fonts/hk-serif-black.woff2) format('woff2'), local('Noto Serif CJK HK Black'), local('PMingLiU'); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #111; overflow: hidden; }
+body.preview { display: flex; align-items: center; justify-content: center; height: 100vh; }
+
+#stage {
+  position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  font-family: HKBold, sans-serif; color: #2B2140; background: var(--bg, #FFD84D);
+  transform-origin: center center;
+}
+.abs { position: absolute; }
+.abs > svg, .fill > svg { display: block; width: 100%; height: auto; }
+[data-hide] { opacity: 0; visibility: hidden; }
+
+/* ---------- scene wipe ---------- */
+#wipe { position: absolute; inset: 0; background: var(--wipe, #2B2140); z-index: 90; }
+
+/* ---------- scene tag ---------- */
+#tag {
+  position: absolute; left: 60px; top: 190px; z-index: 40; display: flex; align-items: center;
+  transform-origin: left center;
+}
+#tag b {
+  font-family: HKBlack; font-weight: normal; font-size: 46px; color: #fff; background: #E2483D;
+  padding: 10px 26px; border-radius: 999px 0 0 999px; border: 6px solid #2B2140; border-right: none;
+}
+#tag span {
+  font-family: HKBlack; font-size: 46px; color: #2B2140; background: #fff;
+  padding: 10px 30px; border-radius: 0 999px 999px 0; border: 6px solid #2B2140;
+}
+
+/* ---------- subtitles ---------- */
+#sub {
+  position: absolute; left: 30px; right: 30px; top: 1360px; height: 170px; z-index: 60;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+}
+#sub span {
+  font-family: HKBlack; font-size: 64px; line-height: 1.15; color: #fff; letter-spacing: 1px;
+  background: #2B2140; padding: 20px 38px; border-radius: 30px; text-align: center;
+  box-shadow: 0 10px 0 rgba(0,0,0,.18); max-width: 1020px;
+}
+
+/* ---------- quote panel ---------- */
+#quote {
+  position: absolute; left: 56px; right: 56px; top: 400px; z-index: 50;
+  background: #1F2A44; border: 8px solid #FFD34D; border-radius: 40px;
+  padding: 92px 54px 60px; box-shadow: 16px 16px 0 #2B2140;
+}
+#quote .seal {
+  position: absolute; left: -10px; top: -44px; background: #E2483D; color: #fff;
+  font-family: HKSerif; font-size: 50px; padding: 10px 26px; border-radius: 16px;
+  border: 6px solid #2B2140; transform: rotate(-4deg);
+}
+#quote .src { position: absolute; right: 40px; top: 26px; color: #9FB0D6; font-size: 34px; font-family: HKBold; }
+#quote .ln {
+  font-family: HKSerif; font-size: 78px; line-height: 1.38; color: #FFD34D; letter-spacing: 4px;
+  display: block;
+}
+#quote .ln.now { color: #FFFFFF; text-shadow: 0 0 24px rgba(255, 211, 77, .9); }
+
+/* ---------- key card (重點字卡) ---------- */
+#card {
+  position: absolute; left: 60px; right: 60px; top: 330px; z-index: 70;
+  background: #FFFDF6; border: 7px solid #2B2140; border-radius: 40px; overflow: visible;
+  box-shadow: 18px 18px 0 #2B2140;
+}
+#card .hd {
+  background: #E2483D; color: #fff; font-family: HKBlack; font-size: 58px; text-align: center;
+  padding: 26px 20px; border-radius: 32px 32px 0 0; border-bottom: 7px solid #2B2140; letter-spacing: 3px;
+}
+#card .bd { padding: 34px 50px 46px; }
+#card .row { font-size: 46px; line-height: 1.42; margin: 14px 0; padding-left: 56px; position: relative; }
+#card .row::before { content: '◆'; position: absolute; left: 0; top: 0; color: #E2483D; }
+#card .row.sub { font-size: 40px; color: #5A5170; margin-top: -4px; }
+#card .row.sub::before { content: '→'; color: #2E9C87; }
+#card em { font-style: normal; color: #E2483D; font-family: HKBlack; }
+#card .k { font-family: HKBlack; }
+#card .pin {
+  position: absolute; right: -16px; top: -46px; background: #FFD84D; color: #2B2140;
+  font-family: HKBlack; font-size: 40px; padding: 12px 26px; border: 6px solid #2B2140;
+  border-radius: 18px; transform: rotate(6deg);
+}
+
+/* ---------- shared bits ---------- */
+.big { font-family: HKBlack; }
+.sticker {
+  font-family: HKBlack; background: #fff; border: 7px solid #2B2140; border-radius: 26px;
+  padding: 16px 30px; box-shadow: 10px 10px 0 #2B2140; white-space: nowrap; text-align: center;
+}
+.stamp {
+  font-family: HKSerif; color: #E2483D; border: 12px solid #E2483D; border-radius: 26px;
+  padding: 6px 30px; background: rgba(255,255,255,.85); white-space: nowrap;
+}
+.bubble {
+  font-family: HKBlack; background: #fff; border: 7px solid #2B2140; border-radius: 40px;
+  padding: 24px 36px; font-size: 54px; white-space: nowrap;
+}
+.polaroid {
+  background: #fff; border: 7px solid #2B2140; border-radius: 18px; padding: 26px 26px 100px;
+  box-shadow: 14px 14px 0 #2B2140;
+}
+.polaroid .pic { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px;
+  background: #F3E2C3; filter: sepia(.55) saturate(.9); border: 5px solid #2B2140; }
+.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center;
+  font-family: HKBlack; font-size: 50px; color: #6B4320; }
+
+/* ---------- clay / 仿 3D ---------- */
+.clay > svg { filter: drop-shadow(0 18px 14px rgba(40, 30, 80, .30)); overflow: visible; }
+.sticker, .bubble, #card, #quote, #sub span, .polaroid { box-shadow: 0 12px 0 #2B2140, 0 22px 30px rgba(40, 30, 80, .25); }
+.ground { position: absolute; left: -100px; right: -100px; top: 1500px; height: 600px; border-radius: 50% 50% 0 0;
+          background: radial-gradient(ellipse at 50% 0%, #9BE0A8 0%, #6CC28A 55%, #4FA572 100%); }
+.report { background: linear-gradient(160deg, #FFFDF2, #F4E6C4); border: 7px solid #2B2140; border-radius: 28px;
+          box-shadow: 0 14px 0 #2B2140, 0 26px 34px rgba(40,30,80,.28); }

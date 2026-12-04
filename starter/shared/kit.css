@@ -1,0 +1,14 @@
+.flip > svg { transform: scaleX(-1); }
+.bigtxt { font-family: HKBlack; -webkit-text-stroke: 6px #2B2140; paint-order: stroke fill; white-space: nowrap; line-height: 1.05;
+          text-shadow: 0 10px 0 rgba(43,33,64,.25); }
+.boxx { padding: 26px 32px; font-family: HKBold; font-size: 44px; line-height: 1.35; color: #2B2140; }
+.boxx h3 { margin: 0 0 12px; font-family: HKBlack; font-size: 1.25em; text-align: center; }
+.boxx .ln { display: flex; justify-content: space-between; border-bottom: 4px dashed #C9BFD9; padding: 8px 0; }
+.boxx em { font-style: normal; color: #E2483D; font-family: HKBlack; }
+.boxx.dark { background: linear-gradient(160deg,#2F3A5C,#1F2A44); color: #fff; }
+.bubble { box-shadow: 0 10px 0 #2B2140, 0 20px 26px rgba(40,30,80,.22); }
+.tex { white-space: nowrap; line-height: 1.2; }
+.tex .katex { font-size: 1em; }
+.texbox { background: #FFFDF4; border: 6px solid #2B2140; border-radius: 28px; padding: 18px 34px; box-shadow: 0 10px 0 #2B2140, 0 20px 26px rgba(40,30,80,.2); }
+.dyn > svg, .clay > svg { width: 100%; height: auto; display: block; }
+.counter { font-family: HKBlack; }
