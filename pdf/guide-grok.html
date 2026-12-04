@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<title>一條片睇明：從零開始做溫書短片網站（Grok 網頁版）</title>
+<link rel="stylesheet" href="guide.css">
+<style>:root{--ai:"▶ 打俾 Grok"}</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<div class="cover">
+  <div>
+    <div class="top">一條片睇明 · 手把手版 · Grok 網頁版</div>
+    <h1>從零開始<br>做溫書短片同影片網站</h1>
+    <div class="sub">開帳號 → 裝軟件 → 用 AI 出第一條片 → 砌網站 → 上 YouTube → 日後更新</div>
+    <div class="pills" style="margin-top:6mm"><span>Windows 10／11</span><span>Grok 網頁版</span><span>MiniMax 廣東話配音</span><span>GitHub Pages 免費網站</span></div>
+  </div>
+  <div class="imgs">
+    <img src="../assets/f3.jpg" style="width:50mm">
+    <img src="../assets/demo.jpg" style="width:50mm">
+    <img src="../assets/site_desk.jpg" style="width:72mm">
+  </div>
+  <div class="foot">
+    2026 年 12 月 4 日版。各平台嘅介面、價錢同地區限制會改，以官方網站為準。<br>
+    同一套教學另有 Antigravity、ChatGPT Codex、Grok 網頁版、Claude 雲端版，喺教學網站下載。<br>
+    教學網站：wongsir1011.github.io/reel-howto　｜　套件：github.com/wongsir1011/reel-howto（MIT 授權）<br>
+    由香港人工智能關注組、香港兩餸飯關注組版主 Andrew 製作
+  </div>
+</div>
+
+<!-- ============ 目錄 ============ -->
+<h2 class="ch" style="page-break-before:always">目錄</h2>
+<ol class="toc">
+  <li><span><b>0</b>開始之前：會得到咩、要幾耐、要幾錢</span></li>
+  <li><span><b>1</b>開帳號：Grok、Google、GitHub、MiniMax、YouTube</span></li>
+  <li><span><b>2</b>裝軟件：Python、Node.js、ffmpeg</span></li>
+  <li><span><b>3</b>下載套件，自己出第一條示範片</span></li>
+  <li><span><b>4</b>用 Grok 做你自己科目嘅片</span></li>
+  <li><span><b>5</b>砌網站，放上 GitHub Pages</span></li>
+  <li><span><b>6</b>批量上 YouTube（選做）</span></li>
+  <li><span><b>7</b>日後點樣更新</span></li>
+  <li><span><b>8</b>疑難排解</span></li>
+  <li><span><b>附錄</b>A Mac 用家　B 其他路線　C 指令速查　D 名詞解釋</span></li>
+</ol>
+
+<h3>點樣用呢份 PDF</h3>
+<table class="legend">
+  <tr><th>見到</th><th>意思</th></tr>
+  <tr><td><div class="cmd" style="margin:0;padding:1.5mm 3mm">python --version</div></td><td>喺 PowerShell（終端機）逐行打或者貼上，每行打完撳 <span class="kbd">Enter</span>。</td></tr>
+  <tr><td><div class="prompt" style="margin:0;padding:1.5mm 3mm">先讀 AGENTS.md…</div></td><td>喺 Grok 對話框打俾 AI。【】入面嘅字換做你自己嘅資料。</td></tr>
+  <tr><td><span class="ui">Create</span></td><td>畫面上嘅按鈕或者選項名。英文介面照英文寫。</td></tr>
+  <tr><td>☐ 完成呢步</td><td>做完可以打剔，方便下次知道做到邊。</td></tr>
+</table>
+<div class="box warn"><b>介面會變</b>Grok、MiniMax、GitHub、Google Cloud 經常改版。按鈕名唔同唔緊要，搵意思最接近嗰個；真係搵唔到，可以截圖問 AI「呢個畫面我應該撳邊度去做【某件事】」。</div>
+
+<!-- ============ 0 ============ -->
+<h2 class="ch"><span class="n">0</span>開始之前</h2>
+
+
+
+<h3>做完會得到咩</h3>
+<div class="row">
+  <div>
+    <ul>
+      <li>每條約 90 秒、9:16 直身嘅溫書短片：廣東話 AI 旁白、大字幕、按真實數據畫嘅圖表同公式，每部分有「截圖溫書」字卡。</li>
+      <li>一個免費網站（<code>https://你的帳戶.github.io/科目/</code>）：分章節、搜尋、放大播放、下載影片，手機電腦都睇到。</li>
+      <li>（選做）YouTube 播放清單，標題描述自動生成。</li>
+    </ul>
+    <p>畫面<b>唔係 AI 生成影片</b>。每條片由一個 Python 檔（叫「spec」）描述，程式將佢變成動畫、逐格錄影、配旁白。所以公式同數字可以做到完全準確，亦改得好快。</p>
+    <p><b>分工：</b>Grok 負責諗課題、寫劇本、寫 spec、睇檢查圖；你負責將 Grok 寫嘅檔案存入電腦、行指令、將結果上載返俾 Grok。比起會自己行指令嘅 AI 助手多啲手作，但 Grok 免費版都做到，而且香港可以直接用。</p>
+    <p>示範成品：<a href="https://wongsir1011.github.io/dse-physics/">wongsir1011.github.io/dse-physics</a>（DSE 物理 100 條）。</p>
+  </div>
+  <div class="fig" style="flex:0 0 52mm"><img src="../assets/f3.jpg" style="width:52mm"><div class="cap">成品例子：v-t 圖</div></div>
+</div>
+
+<h3>要幾耐</h3>
+<table>
+  <tr><th>階段</th><th>第一次</th><th>之後</th></tr>
+  <tr><td>開帳號（第 1 章）</td><td>約 40 分鐘</td><td>—</td></tr>
+  <tr><td>裝軟件同試第一條示範片（第 2–3 章）</td><td>約 1–1.5 小時</td><td>—</td></tr>
+  <tr><td>課題地圖同第一批劇本（第 4 章）</td><td>約 1–2 小時（主要係你睇同改）</td><td>每批 5 條約半日至一日（要自己存檔同行指令）</td></tr>
+  <tr><td>網站（第 5 章）</td><td>約 30 分鐘</td><td>每次更新 5 分鐘</td></tr>
+  <tr><td>YouTube 設定（第 6 章）</td><td>約 30 分鐘</td><td>每批 5 分鐘，但每日上載數量有限</td></tr>
+</table>
+
+<div class="nobreak"><h3>要幾錢</h3>
+<table>
+  <tr><th>項目</th><th>費用</th><th>備註</th></tr>
+  
+  
+  <tr><td>Grok 網頁版（AI 助手）</td><td>免費版：有用量限制</td><td>免費版夠試幾條。用得多可以訂 SuperGrok 提高上限。</td></tr>
+  <tr><td>MiniMax（廣東話配音）</td><td>按字數收費：每一百萬字 US$100</td><td>一條片旁白約 300–450 字，即約 US$0.03–0.05（約 HK$0.3–0.4）。連重做計，每條預 HK$0.5–1。</td></tr>
+  <tr><td>免費配音（Edge TTS）</td><td>免費</td><td>聲音較生硬，適合試玩；用法見 3.3。</td></tr>
+  <tr><td>GitHub Pages（網站）</td><td>免費</td><td>Public repo，任何人都睇到。</td></tr>
+  <tr><td>YouTube</td><td>免費</td><td>—</td></tr>
+</table></div>
+
+<h3>你要準備</h3>
+<ul>
+  <li>一部 <b>Windows 10 或 11（64 位元）</b> 電腦，最少 8 GB RAM、20 GB 硬碟空位。Mac 用家睇附錄 A。</li>
+  
+  <li>符合 Grok 嘅年齡要求。</li>
+  <li>一部手機（收驗證碼）。</li>
+  <li>一張信用卡或扣賬卡（MiniMax 充值；用免費配音就唔使）。</li>
+  <li>耐性：AI 唔係次次啱，<b>劇本同讀音一定要你親自睇同聽</b>。</li>
+</ul>
+
+
+
+<!-- ============ 1 ============ -->
+<h2 class="ch"><span class="n">1</span>開帳號</h2>
+
+
+<p>一共五個帳號：Grok、Google（YouTube 用）、GitHub、MiniMax、YouTube 頻道。唔上 YouTube 可以唔開 YouTube 頻道；Google 帳戶就建議開，因為可以用嚟登入 Grok。</p>
+
+<h3>1.1 Google 帳戶（Gmail）</h3>
+<p>已經有個人 Gmail 可以直接用，跳去 1.2。</p>
+<ol class="steps">
+  <li>開 <a href="https://accounts.google.com/signup">accounts.google.com/signup</a>。</li>
+  <li>填姓名 → <span class="ui">下一步</span> → 填出生日期同性別。</li>
+  <li>揀一個 Gmail 地址，再設定密碼（最少 12 個字，唔好同其他網站共用）。</li>
+  <li>輸入手機號碼收驗證碼。</li>
+  <li>完成後開 <a href="https://myaccount.google.com/security">myaccount.google.com/security</a> → <span class="ui">兩步驗證</span> → 開啟。之後登入要手機確認，安全好多。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+
+
+<h3>1.2 Grok 帳戶</h3>
+<ol class="steps">
+  <li>用 Chrome 或者 Edge 開 <a href="https://grok.com">grok.com</a>（用呢個網址，部分功能例如 Projects 喺其他網址可能睇唔到）。</li>
+  <li>撳 <span class="ui">Sign up</span>（註冊），揀用 Google 帳戶（1.1）、電郵或者 X 帳戶登入。</li>
+  <li>跟指示完成驗證。</li>
+</ol>
+<p>先用免費版。之後覺得額度唔夠，先考慮 SuperGrok。</p>
+<p class="done">完成呢步</p>
+
+
+<h3>1.3 GitHub（放網站嘅地方）</h3>
+<ol class="steps">
+  <li>開 <a href="https://github.com/signup">github.com/signup</a>。</li>
+  <li>輸入電郵（可以用 Gmail）、密碼。</li>
+  <li><b>Username</b> 要諗清楚：網站網址會係 <code>https://username.github.io/…</code>。用細楷英文同數字，例如 <code>mrchan-econ</code>。</li>
+  <li>完成驗證小遊戲 → 去電郵收 8 位數 launch code → 填返入去。</li>
+  <li>之後問你用途嘅問題可以撳 <span class="ui">Skip personalization</span>；計劃揀免費（Free）。</li>
+  <li>GitHub 可能要求你開兩步驗證（2FA）：跟指示用手機 app（例如 Google Authenticator）掃 QR code，<b>將 recovery codes 下載收好</b>。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+<h3>1.4 MiniMax（廣東話配音）</h3>
+<p>想先免費試，可以暫時跳過，用 3.3 嘅 Edge TTS。</p>
+<ol class="steps">
+  <li>開 <a href="https://platform.minimax.io">platform.minimax.io</a>（國際版，網址係 <b>minimax.io</b>；唔好去中國版 minimaxi.com）。</li>
+  <li>撳登入／註冊，用電郵或者 Google 帳戶註冊。</li>
+  <li><b>充值</b>：左邊選單 <span class="ui">Billing</span> → <span class="ui">Balance</span>（或者 <span class="ui">Recharge</span>）→ 揀最細嘅金額先試，用信用卡付款。</li>
+  <li><b>開 API key</b>：左邊選單 <span class="ui">API Keys</span> → <span class="ui">Create new secret key</span> → 名稱打 <code>reels</code> → <span class="ui">Create</span>。</li>
+  <li>彈出嘅視窗會顯示一長串字。撳複製圖示，<b>暫時</b>貼入密碼管理器或者記事本。<b>呢個視窗關咗就唔會再顯示</b>，唔見咗只可以開過條新嘅。</li>
+</ol>
+<div class="box danger"><b>API key 等於你張信用卡</b>任何人攞到都可以用你嘅餘額。唔好貼喺 AI 對話、WhatsApp、截圖、GitHub。3.3 會教你點樣安全咁放入電腦。</div>
+<p class="done">完成呢步</p>
+
+<h3>1.5 YouTube 頻道（選做，可以第 6 章先開）</h3>
+<ol class="steps">
+  <li>用 Google 帳戶登入 <a href="https://www.youtube.com">youtube.com</a>。</li>
+  <li>撳右上角頭像 → <span class="ui">建立頻道</span> → 填頻道名稱（例如「一條片睇明 DSE 經濟」）→ 建立。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+<!-- ============ 2 ============ -->
+<h2 class="ch"><span class="n">2</span>裝軟件</h2>
+<p>要裝三樣：Python（主程式）、Node.js（排公式）、ffmpeg（合成影片）。Grok 用瀏覽器就得，唔使裝。</p>
+
+<h3>2.1 打開 PowerShell（終端機）</h3>
+<ol class="steps">
+  <li>撳 <span class="kbd">開始</span>，打 <code>terminal</code>（Windows 11）或者 <code>powershell</code>（Windows 10），撳 <span class="ui">終端機</span>／<span class="ui">Windows PowerShell</span>。</li>
+  <li>會見到一個黑色或者藍色視窗，有一行好似 <code>PS C:\Users\你&gt;</code>，呢度就係打指令嘅地方。</li>
+  <li>貼上：<span class="kbd">Ctrl</span>+<span class="kbd">V</span> 或者撳滑鼠右鍵。打完一行撳 <span class="kbd">Enter</span>。</li>
+  <li>先試吓 Windows 自帶嘅安裝工具 winget：</li>
+</ol>
+<div class="cmd">winget --version</div>
+<p>見到版本號（例如 <code>v1.12…</code>）就得。話「無法辨識」：開 Microsoft Store，搜尋 <b>應用程式安裝程式</b>（App Installer）→ 更新，再開過 PowerShell。第一次用 winget 可能問你同唔同意條款，打 <code>Y</code> 撳 Enter。</p>
+<p class="done">完成呢步</p>
+
+<h3>2.2 Python</h3>
+<p>Python 官方而家喺 Windows 推薦用「Python install manager」安裝。</p>
+<div class="cmd">winget install 9NQ7512CXL7T</div>
+<p>（亦可以喺 Microsoft Store 搜尋 <b>Python Install Manager</b> 安裝，效果一樣。）</p>
+<ol class="steps">
+  <li>裝完<b>關咗 PowerShell 再開過一個</b>（新裝嘅軟件要開過終端機先認到）。</li>
+  <li>打 <code>python --version</code>。第一次可能會問你幾條設定問題（例如加入 PATH、開啟長路徑支援），<b>全部答 <code>Y</code></b>。</li>
+  <li>見到 <code>Python 3.1x.x</code> 就成功。</li>
+</ol>
+<div class="cmd">python --version</div>
+<div class="box warn"><b>打 python 彈咗 Microsoft Store 出嚟？</b>即係 Windows 自帶嘅「假 python」攔住咗。開 <span class="ui">設定</span> → <span class="ui">應用程式</span> → <span class="ui">進階應用程式設定</span> → <span class="ui">應用程式執行別名</span>，將 <b>python.exe</b> 同 <b>python3.exe</b> 兩個關閉（如果有 Python install manager 嘅版本就保留嗰個開），再開過 PowerShell。</div>
+<p class="done">完成呢步</p>
+
+<h3>2.3 Node.js</h3>
+<div class="cmd">winget install -e --id OpenJS.NodeJS.LTS</div>
+<p>彈出「是否允許此應用程式變更你的裝置」就撳 <span class="ui">是</span>。關咗 PowerShell 開過，檢查：</p>
+<div class="cmd">node --version</div>
+<p>見到 <code>v</code> 開頭嘅版本號（例如 <code>v26.x.x</code>）就得。</p>
+<p class="done">完成呢步</p>
+
+<h3>2.4 ffmpeg</h3>
+<div class="cmd">winget install -e --id Gyan.FFmpeg</div>
+<p>關咗 PowerShell 開過，檢查：</p>
+<div class="cmd">ffmpeg -version</div>
+<p>第一行有 <code>ffmpeg version …</code> 就得。</p>
+<p class="done">完成呢步</p>
+
+
+
+
+<h3>2.5 檔案副檔名同記事本</h3>
+<p>你之後要將 Grok 寫嘅內容存成 <code>.py</code>、<code>.md</code> 檔，所以要睇到副檔名：</p>
+<ol class="steps">
+  <li>開 <span class="ui">檔案總管</span>。</li>
+  <li>Windows 11：上面 <span class="ui">檢視</span> → <span class="ui">顯示</span> → 剔 <span class="ui">副檔名</span>。Windows 10：上面 <span class="ui">檢視</span> 分頁 → 剔 <span class="ui">副檔名</span>。</li>
+</ol>
+<p>存檔用 Windows 自帶嘅 <b>記事本</b> 就得（4.4 有詳細步驟）。想用好啲嘅編輯器，可以裝 VS Code：<code>winget install -e --id Microsoft.VisualStudioCode</code>，唔裝都冇問題。</p>
+<p class="done">完成呢步</p>
+
+
+<!-- ============ 3 ============ -->
+<h2 class="ch"><span class="n">3</span>下載套件，自己出第一條示範片</h2>
+<p>呢章由你自己喺 PowerShell 行指令，確認部電腦裝好晒。呢啲指令之後每條片都會用到，做一次就熟。</p>
+
+<h3>3.1 下載同擺位</h3>
+<ol class="steps">
+  <li>開 <a href="https://github.com/wongsir1011/reel-howto">github.com/wongsir1011/reel-howto</a> → 綠色 <span class="ui">Code</span> 按鈕 → <span class="ui">Download ZIP</span>。</li>
+  <li>喺 <span class="ui">下載</span> 資料夾，對住 <code>reel-howto-main.zip</code> 撳右鍵 → <span class="ui">解壓縮全部</span> → <span class="ui">解壓縮</span>。</li>
+  <li>開 <span class="ui">檔案總管</span> → 撳左邊 <span class="ui">本機</span> → <code>C:</code> → 新增資料夾，改名 <code>reels</code>。</li>
+  <li>將解壓出嚟入面嘅 <code>starter</code> 資料夾，成個搬入 <code>C:\reels</code>。最後應該係 <code>C:\reels\starter</code>，入面有 <code>reel.py</code>、<code>setup.py</code> 等檔案。</li>
+</ol>
+<div class="box warn"><b>點解唔放「文件」或者「桌面」？</b>呢兩個位置好多時有 OneDrive 同步，會鎖住檔案令出片出錯；路徑有中文或者空格亦可能令某啲工具出問題。<code>C:\reels</code> 最穩陣。</div>
+<p class="done">完成呢步</p>
+
+<h3>3.2 第一次安裝</h3>
+<ol class="steps">
+  <li>喺檔案總管開 <code>C:\reels\starter</code>。</li>
+  <li>撳上面嘅網址列，打 <code>powershell</code>，撳 <span class="kbd">Enter</span>。會開一個已經喺呢個資料夾嘅 PowerShell（畫面見到 <code>PS C:\reels\starter&gt;</code>）。<b>之後所有 <code>python reel.py …</code> 指令都喺呢種視窗行。</b></li>
+  <li>打：</li>
+</ol>
+<div class="cmd">python setup.py</div>
+<p>大約 5–10 分鐘，會裝埋公式排版、Python 套件、錄影用嘅瀏覽器、思源字型，同開一個叫 <code>.env</code> 嘅設定檔。最後見到：</p>
+<div class="cmd">✓ KaTeX（公式排版）
+✓ Python 套件：playwright, fonttools, …
+✓ Chromium
+✓ ffmpeg
+✓ 思源字型
+完成！</div>
+<p>有 <code>✗</code> 就照旁邊嘅提示做，再行一次 <code>python setup.py</code>（重行唔會有壞影響）。常見問題見第 8 章。</p>
+<p class="done">完成呢步</p>
+
+<h3>3.3 放入配音 key</h3>
+<p>兩個方法揀一個。<b>建議方法 A</b>：key 唔會出現喺任何檔案，就算你唔小心上載錯檔案俾 Grok 都唔會外洩。</p>
+<h4>方法 A：Windows 環境變數（建議）</h4>
+<ol class="steps">
+  <li>撳 <span class="kbd">開始</span>，打 <code>環境變數</code>，揀 <span class="ui">編輯您帳戶的環境變數</span>。</li>
+  <li>上半部「使用者變數」撳 <span class="ui">新增</span>。</li>
+  <li>變數名稱：<code>MM_KEY</code>；變數值：貼上 MiniMax 嘅 key → <span class="ui">確定</span> → 再撳 <span class="ui">確定</span>。</li>
+  <li><b>關晒所有 PowerShell 視窗，再開過</b>，新設定先生效。</li>
+  <li>記事本入面暫存嘅 key 可以刪除。</li>
+</ol>
+<div class="box warn"><b>唔好用 setx 指令輸入 key</b>網上教學常用 <code>setx MM_KEY "…"</code>，但 PowerShell 會將打過嘅指令記錄喺歷史檔，key 就會留喺電腦一個文字檔入面。用上面嘅視窗方法就冇呢個問題。</div>
+<h4>方法 B：寫入 .env 檔</h4>
+<div class="cmd">notepad .env</div>
+<p>喺 <code>MM_KEY=</code> 後面直接貼 key（唔使引號）→ <span class="kbd">Ctrl</span>+<span class="kbd">S</span> 儲存。缺點：key 會喺 <code>starter</code> 資料夾入面，之後上載任何嘢都要小心（第 5 章會教點檢查）。</p>
+<h4>想先免費試？</h4>
+<p>用 <code>notepad .env</code> 打開，將 <code>TTS_ENGINE=minimax</code> 改做 <code>TTS_ENGINE=edge</code>，儲存。唔使 key，但聲音較生硬。之後想轉返 MiniMax 就改返做 <code>minimax</code>。</p>
+<p class="done">完成呢步</p>
+
+<h3>3.4 出第一條示範片</h3>
+<p>喺 <code>C:\reels\starter</code> 嘅 PowerShell 逐行行：</p>
+<div class="cmd"><span class="c"># 1. 生成畫面同檢查圖（免費，約 1–2 分鐘）</span>
+python reel.py qa specs/demand_law.py</div>
+<p>完成後用檔案總管開 <code>C:\reels\starter\projects\demand_law\build\qa_sheet.png</code>。呢張係「檢查圖」：每句旁白完結時截一格，用嚟睇有冇字出界、重疊、俾字幕遮住。</p>
+<div class="row">
+  <div class="fig"><img src="../assets/qa_sheet.jpg" style="max-height:78mm"><div class="cap">檢查圖（qa_sheet.png）</div></div>
+  <div class="fig" style="flex:0 0 44mm"><img src="../assets/demo.jpg" style="width:44mm"><div class="cap">示範片封面</div></div>
+</div>
+<div class="cmd"><span class="c"># 2. 配音 + 出片（約 4–5 分鐘，用 MiniMax 會收費約 HK$0.3）</span>
+python reel.py render demand_law
+
+<span class="c"># 3. 喺成品抽格檢查</span>
+python reel.py check demand_law
+
+<span class="c"># 4. 交付：複製去 output 資料夾，用課題名做檔名</span>
+python reel.py deliver demand_law "需求定律"</div>
+<div class="box ok"><b>預期結果</b><code>C:\reels\starter\output\需求定律\</code> 入面有 <code>需求定律.mp4</code>（影片）、<code>需求定律.srt</code>（字幕）、<code>需求定律_封面.jpg</code>（封面）。撳兩下 mp4 睇吓、聽吓。</div>
+<p>出到片，即係成套工具喺你部電腦行得通。之後每條片都係呢四句指令，分別只係 spec 由 Grok 寫。</p>
+<p class="done">完成呢步</p>
+
+<!-- ============ 4 ============ -->
+<h2 class="ch"><span class="n">4</span>用 Grok 做你自己科目嘅片</h2>
+
+<p>流程：課題地圖 → 劇本（你確認）→ Grok 寫 spec → 你存檔、行 QA、上載檢查圖 → Grok 修改 → 你出片、聽讀音。每批建議 5 條以內，一條一條做。</p>
+
+
+
+
+<h3>4.1 開 Grok Project</h3>
+<p>Grok 嘅 Project 會記住你上載嘅檔案同指示，之後每個新對話都唔使再上載規則。</p>
+<ol class="steps">
+  <li>開 <a href="https://grok.com">grok.com</a>，左邊揀 <span class="ui">Projects</span> → <span class="ui">New Project</span>（新增專案），名稱例如「一條片睇明 DSE 經濟」。</li>
+  <li>喺 Project 嘅來源／檔案（Sources / Files）位置上載三個檔：
+    <ul>
+      <li><code>C:\reels\starter\AGENTS.md</code>（規則）</li>
+      <li><code>C:\reels\starter\.agents\skills\reel-maker\SKILL.md</code>（製作流程同 spec 寫法）</li>
+      <li><code>C:\reels\starter\specs\demand_law.py</code>（spec 範例）</li>
+    </ul>
+    <b>千祈唔好上載 <code>.env</code></b>。</li>
+  <li>撳 <span class="ui">Instructions</span>（指示）旁邊嘅編輯，貼入下面呢段，儲存。</li>
+</ol>
+<div class="prompt">你同我合作做「一條片睇明」廣東話溫書短片。Project 入面嘅 AGENTS.md 係規則，SKILL.md 係製作流程同 spec 寫法，demand_law.py 係 spec 範例，每次都要跟。你冇辦法喺我部電腦行指令，所以分工係：你寫課題地圖、劇本同 spec；我存檔、行指令，再將結果同檢查圖上載俾你睇。每次俾我檔案都要俾完整內容，放喺一個程式碼框入面，唔可以寫「其餘不變」或者省略任何部分，並講明檔名同放喺邊個資料夾。全程用廣東話。</div>
+<p>如果你嘅 Grok 介面冇 Projects，就喺每個新對話開頭上載同一樣嘅三個檔，再貼呢段指示。</p>
+<p class="done">完成呢步</p>
+
+
+<h3>4.2 第一句：列課題地圖</h3>
+
+<p>喺 Project 入面開新對話（記得開 Grok 嘅上網搜尋功能，佢先查到最新課程）：</p>
+<div class="prompt">我想做【DSE 經濟】嘅溫書短片，對象係【中五、中六學生】。請上網查現行官方課程，列出課題地圖（編號、課題、格式），用 Markdown 寫，等我確認先做落去。</div>
+<p>收到課題地圖之後，你要睇：</p>
+<ul>
+  <li>課題有冇漏、有冇超出課程。</li>
+  <li>次序同分章合唔合理。</li>
+  <li>想改就直接講，例如「C3 同 C4 合併；加一條講彈性嘅計算題」。</li>
+</ul>
+<p>確認後叫 Grok「俾我完整嘅 topics.md」，用 4.4 嘅方法存做 <code>C:\reels\starter\plans\topics.md</code>，再將呢個檔上載入 Project 嘅檔案，咁以後嘅對話都知道課題地圖。</p>
+<p class="done">完成呢步</p>
+
+<h3>4.3 寫第一批劇本</h3>
+
+<div class="prompt">課題地圖確認。第一批做【E1–E5】：寫劇本，每條有開場問題、2–4 個部分（畫面、旁白、字卡）、結尾總結，旁白約 300 字。每個例題數字都要列出計算步驟俾我核對。最後列出每條要我特別聽嘅讀音。</div>
+<p>劇本係最重要嘅一步，出咗片先發現錯就要重新配音。逐條睇：</p>
+<ul>
+  <li>定義、數字、單位啱唔啱（你係老師，你最清楚）；計算步驟自己按計數機核對一次。</li>
+  <li>開場問題會唔會吸引學生。</li>
+  <li>口語自然唔自然；想統一用字（例如用「番」唔用「返」）就話佢知，再自己將呢條規則加入 <code>AGENTS.md</code>，重新上載入 Project。</li>
+</ul>
+<p>改好就回覆「確認」。再叫佢「俾我完整嘅劇本檔」，存做 <code>plans\scripts_E1-E5.md</code> 留底。</p>
+<p class="done">完成呢步</p>
+
+
+
+<h3>4.4 寫 spec、存檔、QA（一條一條嚟）</h3>
+<div class="prompt">劇本確認。請寫第 1 條（【E1 課題名】）嘅 spec，格式跟 demand_law.py，slug 用英文細楷。俾我完整嘅 .py 檔，同講明檔名。</div>
+<h4>用記事本存檔</h4>
+<ol class="steps">
+  <li>撳 Grok 程式碼框右上角嘅 <span class="ui">複製</span>（Copy）圖示。唔好自己用滑鼠揀，容易漏咗頭尾。</li>
+  <li>開 <span class="ui">記事本</span>（開始選單打 <code>notepad</code>）→ <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 貼上。</li>
+  <li><span class="ui">檔案</span> → <span class="ui">另存新檔</span> → 去 <code>C:\reels\starter\specs</code>。</li>
+  <li><span class="ui">存檔類型</span> 揀 <b>所有檔案 (*.*)</b>；<span class="ui">編碼</span> 揀 <b>UTF-8</b>；檔名打 Grok 講嘅名，例如 <code>e1_demand.py</code> → <span class="ui">存檔</span>。</li>
+  <li>喺檔案總管確認檔名係 <code>e1_demand.py</code>，唔係 <code>e1_demand.py.txt</code>。</li>
+</ol>
+<h4>行 QA</h4>
+<div class="cmd">python reel.py qa specs/e1_demand.py</div>
+<ul>
+  <li><b>出錯</b>（紅字或者 <code>✗ 出錯</code>）：由 <code>Traceback</code> 嗰行開始，將錯誤訊息成段複製貼俾 Grok，叫佢「俾我改好嘅完整 spec」，再存檔（覆蓋舊檔）重行。</li>
+  <li><b>冇出錯</b>：將 <code>C:\reels\starter\projects\e1_demand\build\qa_sheet.png</code> 上載俾 Grok：</li>
+</ul>
+<div class="prompt">呢張係檢查圖，每格係每句旁白完結嗰一刻。請逐格檢查：出界、重疊、字太細、被字幕擋（y 1360–1530）、被手機介面擋（y 大過 1550）。有問題就俾我改好嘅完整 spec；冇問題就答「可以出片」。</div>
+<p>你自己都睇一次檢查圖：Grok 睇圖未必次次準，見到問題就具體講，例如「第三格個公式太細，同右邊標籤重疊」。</p>
+<p class="done">完成呢步</p>
+
+
+<h3>4.5 出片、交付</h3>
+
+<p>Grok 答「可以出片」，而你自己睇過檢查圖都冇問題，就喺 PowerShell 行：</p>
+<div class="cmd">python reel.py render e1_demand
+python reel.py check e1_demand
+python reel.py deliver e1_demand "E1 需求"</div>
+<p><code>check</code> 會出一張抽格圖（<code>projects\e1_demand\build\</code> 入面），可以再上載俾 Grok 睇。片喺 <code>C:\reels\starter\output\E1 需求\</code>。</p>
+<h4>讀音錯點算？</h4>
+<p>記低第幾秒、讀成點、應該點讀，話俾 AI 知：</p>
+<div class="prompt">E2 大約第 35 秒「銀行」個「行」讀咗做「hang4」，應該讀「hong4」。請用 say_map 或者改寫旁白修正，俾我完整嘅 spec。</div>
+<p>存檔後再行 <code>render</code>、<code>check</code>、<code>deliver</code>。常見要處理嘅：英文縮寫、符號（Δ、λ）、小數、負號、多音字。旁白入面嘅數字寫中文（「零點八」）最穩陣。</p>
+<p class="done">完成呢步</p>
+
+<h3>4.6 做埋其餘</h3>
+
+<p>第二條開始，同一個對話講「請寫第 2 條（【E2 課題名】）嘅 spec」，重複 4.4–4.5。對話太長、Grok 開始唔記得規則或者亂咗，就喺 Project 開新對話，講「劇本喺上載咗嘅 scripts 檔，今次做 E3」，並上載 <code>plans\scripts_E1-E5.md</code>。</p>
+<p class="done">完成呢步</p>
+
+
+
+<div class="nobreak"><h3>4.7 上載俾 Grok 嘅檔案：可以同唔可以</h3>
+<table>
+  <tr><th>可以上載</th><th>唔可以上載</th></tr>
+  <tr><td><code>AGENTS.md</code>、<code>SKILL.md</code><br><code>specs\</code> 入面嘅 <code>.py</code><br><code>plans\</code> 入面嘅劇本<br><code>qa_sheet.png</code>、check 抽格圖<br><code>site\config.json</code>、<code>youtube\uploaded.json</code><br>錯誤訊息（先睇清楚冇 key）</td><td><code>.env</code>（可能有 key）<br><code>client_secret.json</code>、<code>token.json</code>（YouTube 鑰匙）<br>成個 <code>starter</code> 資料夾或者 zip</td></tr>
+</table></div>
+
+
+<h3>4.8 每條片交付前嘅清單</h3>
+<ul>
+  <li>☐ 內容啱：定義、數字、單位；圖表、旁白、字卡、公式四樣一致。</li>
+  <li>☐ 檢查圖冇出界、重疊、字太細；字幕位（畫面下方）同 IG／YouTube 按鈕位冇放內容。</li>
+  <li>☐ 由頭聽到尾，讀音冇錯。</li>
+  <li>☐ 封面標題完整。</li>
+  <li>☐ 冇照抄出版社教科書、補習筆記或者試題原文。</li>
+</ul>
+
+
+
+<div class="box warn"><b>Grok 額度用完</b>免費版用完要等重設，或者升級 SuperGrok。進度全部喺你電腦嘅 <code>plans\</code> 同 <code>specs\</code> 入面，唔會唔見。</div>
+
+<!-- ============ 5 ============ -->
+<h2 class="ch"><span class="n">5</span>砌網站，放上 GitHub Pages</h2>
+
+<h3>5.1 更新網站設定，生成網站</h3>
+
+<p>上載 <code>C:\reels\starter\site\config.json</code> 俾 Grok：</p>
+<div class="prompt">呢個係網站設定檔。請改：網站名「【一條片睇明 DSE 經濟】」、署名「【你的名字】」連結「【你的網頁或 Facebook】」、網址「https://【你的GitHub帳戶】.github.io/【dse-econ】/」、預計總條數【40】，將示範片刪走，加入已經出咗嘅片：【E1 e1_demand 需求、E2 …】（每條要 slug、code、title、fmt、ch、hook）。俾我完整嘅 config.json。</div>
+<p>用 4.4 嘅方法存檔，覆蓋 <code>C:\reels\starter\site\config.json</code>（存檔類型揀所有檔案、編碼 UTF-8）。然後行：</p>
+<div class="cmd">python reel.py site</div>
+<p>如果出現 JSON 錯誤，將錯誤訊息貼俾 Grok 叫佢修正。</p>
+<p>完成後用檔案總管開 <code>C:\reels\starter\site_out\index.html</code>（撳兩下會用瀏覽器開），睇吓網站。想改字眼、次序、章節名，再叫 Grok 改 config.json。</p>
+<div class="row">
+  <div class="fig"><img src="../assets/site_desk.jpg" style="max-height:62mm"><div class="cap">電腦版</div></div>
+  <div class="fig" style="flex:0 0 34mm"><img src="../assets/site_mob.jpg" style="max-height:62mm"><div class="cap">手機版</div></div>
+</div>
+<div class="box ok"><b>預期結果</b><code>site_out</code> 資料夾入面有 <code>index.html</code> 同一個 <code>v</code> 資料夾（壓縮咗嘅片同封面，每條約 3 MB）。PowerShell 最後一行應該係 <code>✓ site_out：冇搵到 key 或者敏感檔案，可以上載</code>。</div>
+<p class="done">完成呢步</p>
+
+<h3>5.2 開 GitHub repo</h3>
+<ol class="steps">
+  <li>登入 GitHub，開 <a href="https://github.com/new">github.com/new</a>。</li>
+  <li><span class="ui">Repository name</span>：用細楷英文，例如 <code>dse-econ</code>（會成為網址最後一截）。</li>
+  <li>揀 <span class="ui">Public</span>（免費 GitHub Pages 要 Public）。</li>
+  <li>開啟 <span class="ui">Add a README file</span>。</li>
+  <li>撳 <span class="ui">Create repository</span>。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+<h3>5.3 上載網站檔案</h3>
+<div class="box danger"><b>只可以上載 site_out 入面嘅嘢</b>GitHub 網頁上載唔會理 <code>.gitignore</code>。如果拖錯成個 <code>starter</code> 資料夾上去，<code>.env</code> 入面嘅 key 會公開俾全世界。上載之前一定見到「✓ 可以上載」。唔肯定就再行：<code>python reel.py scan site_out</code></div>
+<ol class="steps">
+  <li>喺 repo 頁面撳 <span class="ui">Add file</span> → <span class="ui">Upload files</span>。</li>
+  <li>喺檔案總管開 <code>C:\reels\starter\site_out</code>，<span class="kbd">Ctrl</span>+<span class="kbd">A</span> 揀晒入面嘅嘢（<code>index.html</code>、<code>v</code> 資料夾、<code>.nojekyll</code>），拖入瀏覽器個上載框。</li>
+  <li>等進度條行完。下面 <span class="ui">Commit changes</span> 個框可以打「第一批 5 條」→ 撳 <span class="ui">Commit changes</span>。</li>
+</ol>
+<div class="box warn"><b>上載限制</b>網頁每次最多 100 個檔案、每個最大 25 MB。每條片佔 2 個檔案（mp4 同 jpg），所以超過 45 條左右就要分批：先撳入 repo 嘅 <code>v</code> 資料夾，喺嗰度 <span class="ui">Add file</span> → <span class="ui">Upload files</span>，每次拖 90 個以內。檔案多咗可以改用 7.4 嘅方法。</div>
+<p class="done">完成呢步</p>
+
+<h3>5.4 開 GitHub Pages</h3>
+<ol class="steps">
+  <li>repo 上面撳 <span class="ui">Settings</span> → 左邊 <span class="ui">Pages</span>。</li>
+  <li><span class="ui">Build and deployment</span> → Source 揀 <span class="ui">Deploy from a branch</span>。</li>
+  <li>Branch 揀 <span class="ui">main</span>，資料夾揀 <span class="ui">/ (root)</span> → <span class="ui">Save</span>。</li>
+  <li>等 1–3 分鐘，重新整理頁面，上面會出現 <span class="ui">Your site is live at …</span> 同 <span class="ui">Visit site</span>。</li>
+</ol>
+<div class="box ok"><b>預期結果</b>網址 <code>https://你的帳戶.github.io/dse-econ/</code> 用手機同電腦都開到，撳封面可以放大播放。</div>
+<p class="done">完成呢步</p>
+
+<!-- ============ 6 ============ -->
+<h2 class="ch"><span class="n">6</span>批量上 YouTube（選做）</h2>
+<p>唔上 YouTube，網站都可以直接播放同下載。上 YouTube 嘅好處：學生喺 YouTube 搵到、播放更順。標題、描述、標籤、播放清單由程式生成，一次過上載。</p>
+<div class="box danger"><b>呢章由你自己喺 PowerShell 做</b><code>client_secret.json</code> 同之後產生嘅 <code>token.json</code> 等於你 YouTube 頻道嘅鑰匙。唔好俾 AI 讀、唔好上載去 GitHub、唔好傳俾任何人。</div>
+
+<h3>6.1 生成標題描述</h3>
+
+<div class="cmd">python reel.py meta</div>
+<p>會生成 <code>C:\reels\starter\youtube\videos.json</code>。想改標題或者描述，可以用記事本直接改，或者上載俾 Grok 叫佢改好俾你完整檔案。</p>
+
+<h3>6.2 Google Cloud 設定（一次性，約 15 分鐘）</h3>
+<p>用<b>擁有 YouTube 頻道嗰個 Google 帳戶</b>做。介面字眼可能同下面有少少出入。</p>
+<ol class="steps">
+  <li>開 <a href="https://console.cloud.google.com/">console.cloud.google.com</a>，第一次要同意條款。</li>
+  <li>左上角專案選單 → <span class="ui">新增專案</span> → 名稱 <code>reels-uploader</code> → <span class="ui">建立</span>。確定上面揀咗呢個專案。唔使開帳單（billing）。</li>
+  <li>左邊選單 <span class="ui">API 和服務</span> → <span class="ui">程式庫</span> → 搜尋 <b>YouTube Data API v3</b> → <span class="ui">啟用</span>。</li>
+  <li>左邊 <span class="ui">Google Auth Platform</span>（舊版叫 <span class="ui">OAuth 同意畫面</span>）→ <span class="ui">開始使用</span>：應用程式名稱 <code>Reels Uploader</code>、支援電郵揀你自己、目標對象揀 <b>外部</b>、聯絡電郵填你自己 → 同意 → <span class="ui">建立</span>。</li>
+  <li><span class="ui">目標對象</span> → <span class="ui">測試使用者</span> → <span class="ui">新增使用者</span> → 填你自己個 Gmail → 儲存。</li>
+  <li><span class="ui">用戶端</span> → <span class="ui">建立用戶端</span> → 應用程式類型揀 <b>電腦版應用程式</b>（桌面應用程式）→ 名稱隨意 → <span class="ui">建立</span>。</li>
+  <li>彈出視窗撳 <span class="ui">下載 JSON</span>。將下載咗嘅檔案改名做 <code>client_secret.json</code>。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+<h3>6.3 準備上載資料夾</h3>
+<p>喺 <code>C:\reels</code> 開一個新資料夾 <code>upload</code>（同 <code>starter</code> 分開，避免鑰匙同其他檔案撈埋）：</p>
+<div class="cmd">C:\reels\upload\
+  upload_youtube.py     ← 由 starter\youtube\ 複製
+  videos.json           ← 由 starter\youtube\ 複製
+  client_secret.json    ← 6.2 下載嗰個
+  videos\               ← 將 starter\output\ 入面各課題嘅 mp4 複製入嚟</div>
+<p>mp4 嘅檔名要同 <code>videos.json</code> 入面 <code>file</code> 一樣（生成時已經對好，唔好改名）。然後開一個喺 <code>C:\reels\upload</code> 嘅 PowerShell（同 3.2 一樣，網址列打 <code>powershell</code>），裝套件：</p>
+<div class="cmd">python -m pip install google-api-python-client google-auth-oauthlib</div>
+
+<h3>6.4 上載</h3>
+<div class="cmd"><span class="c"># 1. 只檢查檔名同資料，唔會連 YouTube</span>
+python upload_youtube.py --dir videos --dry-run
+
+<span class="c"># 2. 試上載一條</span>
+python upload_youtube.py --dir videos --limit 1</div>
+<p>第一次會彈出瀏覽器：揀你個頻道 → 見到「Google 尚未驗證這個應用程式」→ 撳 <span class="ui">繼續</span>（係你自己個 app）→ 剔晒權限 → <span class="ui">繼續</span>。</p>
+<p>去 <a href="https://studio.youtube.com">YouTube Studio</a> 檢查第一條：標題、描述、公開設定、播放清單。冇問題就上載其餘：</p>
+<div class="cmd">python upload_youtube.py --dir videos</div>
+<ul>
+  <li>已上載嘅記錄喺 <code>uploaded.json</code>，重行會自動跳過，唔會重複。</li>
+  <li>新項目每日上載數量有限。見到「今日配額用完」，第二日再行同一句就會續上。</li>
+  <li>見到「私隱設定同要求唔同」：未經 Google 審核嘅 app 上載嘅片可能會被鎖做私人。腳本會自動停；去 YouTube Studio 手動改做公開。</li>
+  <li>想先唔公開：加 <code>--privacy unlisted</code>（網站一樣可以嵌入播放）。</li>
+</ul>
+<p class="done">完成呢步</p>
+
+<h3>6.5 網站改用 YouTube 播放</h3>
+<ol class="steps">
+  <li>將 <code>C:\reels\upload\uploaded.json</code> 複製去 <code>C:\reels\starter\youtube\</code>（入面只有影片 ID 同標題，冇密碼）。</li>
+  
+  <li>喺 <code>C:\reels\starter</code> 嘅 PowerShell 行 <code>python reel.py site</code>。</li>
+  <li>將新嘅 <code>site_out\index.html</code> 上載去 GitHub（同 5.3 一樣，只揀呢一個檔案）。</li>
+</ol>
+<p class="done">完成呢步</p>
+
+<!-- ============ 7 ============ -->
+<h2 class="ch"><span class="n">7</span>日後點樣更新</h2>
+
+<h3>7.1 加新一批片</h3>
+
+<ol class="steps">
+  <li>喺 Grok Project 開新對話，上載最近一份劇本（例如 <code>plans\scripts_E1-E5.md</code>），打：</li>
+</ol>
+<div class="prompt">上次做到【E5】，今次做【E6–E10】，流程照舊：先寫劇本俾我確認。課題地圖喺 Project 嘅 topics.md。</div>
+<ol class="steps" start="2" style="counter-reset:s 1">
+  <li>之後同第 4 章一樣：確認劇本 → 一條一條寫 spec、QA → 出片 → 聽讀音。</li>
+  <li>上載 <code>site\config.json</code> 俾 Grok，叫佢加入新片，存檔後行 <code>python reel.py site</code>。</li>
+  <li>上載去 GitHub：只需要上載<b>新片</b>（<code>site_out\v</code> 入面新嘅 mp4 同 jpg，先入 repo 嘅 <code>v</code> 資料夾再上載）同 <b><code>index.html</code></b>（喺 repo 第一層上載）。同名檔案會自動覆蓋。</li>
+  <li>有上 YouTube：做 6.1 同 6.4（舊片會自動跳過），再做 6.5。</li>
+</ol>
+
+<h3>7.2 改正一條已出嘅片</h3>
+
+<p>上載嗰條片嘅 spec（例如 <code>specs\e3_xxx.py</code>）俾 Grok：</p>
+<div class="prompt">【E3】有錯：【第 40 秒個數應該係 25 唔係 52】。請改 spec 同旁白，俾我完整嘅 spec。</div>
+<p>存檔覆蓋舊檔 → <code>qa</code> → 睇檢查圖 → <code>render</code>、<code>check</code>、<code>deliver</code> → <code>python reel.py site</code>。</p>
+<ul>
+  <li>網站：將 <code>site_out\v</code> 入面嗰條片（同名 mp4 同 jpg）同 <code>index.html</code> 上載，覆蓋舊檔。</li>
+  <li>YouTube 唔可以換片：喺 YouTube Studio 刪除舊片；用記事本打開 <code>C:\reels\upload\uploaded.json</code>，刪走 E3 嗰段；換入新 mp4，行 <code>python upload_youtube.py --dir videos</code>，最後做 6.5。</li>
+</ul>
+
+<h3>7.3 只改網站字眼</h3>
+<p>例如網站名、介紹、署名、章節名：用記事本改 <code>site\config.json</code>（或者叫 Grok 改） 再行 <code>python reel.py site</code>，然後只需要上載 <code>index.html</code>。</p>
+
+<h3>7.4 片多咗：用 git 一次過上載</h3>
+<p>網頁上載要自己揀檔案，片多咗會煩。可以裝 Git：</p>
+<div class="cmd">winget install -e --id Git.Git</div>
+
+<p>裝完關咗 PowerShell 開過，<b>第一次</b>逐行行（換做你嘅名、電郵、帳戶同 repo 名）：</p>
+<div class="cmd">git config --global user.name "【你的名字】"
+git config --global user.email "【你的電郵】"
+cd C:\reels\starter\site_out
+git init -b main
+git remote add origin https://github.com/【你的帳戶】/【dse-econ】.git
+git pull origin main
+git add -A
+git status</div>
+<p>睇清楚 <code>git status</code> 列出嘅只係 <code>index.html</code>、<code>v/…</code> 同 <code>.nojekyll</code>，然後：</p>
+<div class="cmd">git commit -m "更新網站"
+git push -u origin main</div>
+<p>第一次 push 會彈出瀏覽器叫你登入 GitHub 並授權，撳 <span class="ui">Authorize</span>。<b>以後每次更新</b>：喺 <code>C:\reels\starter</code> 行 <code>python reel.py site</code>，然後：</p>
+<div class="cmd">cd C:\reels\starter\site_out
+git add -A
+git commit -m "更新網站"
+git push
+cd ..</div>
+<div class="box danger"><b>git 只可以喺 site_out 入面用</b>唔好將成個 <code>starter</code> 資料夾變成 git repo 再 push，否則 <code>.env</code> 同其他私人檔案可能會上咗去。每次 push 之前睇清楚 <code>git status</code> 列出嘅檔案。</div>
+
+<h3>7.5 備份</h3>
+<p>定期將以下檔案複製去 USB 或者雲端硬碟：</p>
+<table>
+  <tr><th>要備份</th><th>唔好備份去雲端</th></tr>
+  <tr><td><code>specs\</code>（每條片嘅 spec）<br><code>plans\</code>（課題地圖同劇本）<br><code>site\config.json</code>、<code>site\built.json</code><br><code>youtube\videos.json</code>、<code>youtube\uploaded.json</code><br><code>AGENTS.md</code>（如果你加過規則）<br><code>output\</code>（成品片）</td><td><code>.env</code>（可能有 key）<br><code>client_secret.json</code>、<code>token.json</code><br><code>projects\</code>、<code>node_modules\</code>（可以重新生成）</td></tr>
+</table>
+<p>換新電腦：做第 2 章裝軟件 → 下載新套件放 <code>C:\reels\starter</code> → 將備份抄返入去 → <code>python setup.py</code> → 3.3 放 key。</p>
+
+<h3>7.6 更新套件本身</h3>
+<p>套件有新版時（留意教學網站）：下載新 ZIP，解壓去另一個位置，例如 <code>C:\reels\new</code>，然後：</p>
+
+<ol class="steps">
+  <li>先做一次 7.5 備份。</li>
+  <li>由 <code>C:\reels\new\starter</code> 複製以下檔案同資料夾，貼入 <code>C:\reels\starter</code>，揀「取代」：所有 <code>.py</code> 檔（<code>reel.py</code>、<code>gen.py</code>、<code>build.py</code> 等）、<code>shared</code>、<code>.agents</code>、<code>site\build_site.py</code>、<code>site\index.tpl.html</code>、<code>youtube\make_meta.py</code>、<code>youtube\upload_youtube.py</code>。</li>
+  <li><b>唔好複製</b>：<code>specs</code>、<code>plans</code>、<code>site\config.json</code>、<code>youtube\*.json</code>、<code>AGENTS.md</code>、<code>.env</code>。</li>
+  <li>行一次 <code>python setup.py</code>，再將新嘅 <code>SKILL.md</code> 重新上載入 Grok Project。</li>
+</ol>
+
+<h3>7.7 定期保養</h3>
+<table>
+  <tr><th>幾耐一次</th><th>做咩</th></tr>
+  <tr><td>每批出片前</td><td>上 MiniMax 睇吓餘額（<span class="ui">Billing</span> → <span class="ui">Balance</span>）。</td></tr>
+  <tr><td>每幾個月，或者懷疑外洩</td><td>換 MiniMax key：<span class="ui">API Keys</span> 刪舊嘅、開新嘅，再做一次 3.3。</td></tr>
+  <tr><td>每月</td><td>PowerShell 行 <code>winget upgrade --all</code> 更新軟件。</td></tr>
+  <tr><td>YouTube 登入過期（約 7 日）</td><td>刪除 <code>C:\reels\upload\token.json</code>，再行上載指令重新登入。</td></tr>
+</table>
+
+<!-- ============ 8 ============ -->
+<h2 class="ch"><span class="n">8</span>疑難排解</h2>
+<p>先試最簡單嘅：<b>關咗 PowerShell 再開過</b>，好多問題就咁解決。都唔得就將錯誤訊息（唔好包括 key）貼俾 Grok，叫佢解釋。</p>
+
+<h3>安裝</h3>
+<table>
+  <tr><th style="width:38%">情況</th><th>解決</th></tr>
+  <tr><td>打 <code>python</code> 彈咗 Microsoft Store</td><td>見 2.2 黃框，關閉「應用程式執行別名」。</td></tr>
+  <tr><td><code>python</code>／<code>node</code>／<code>ffmpeg</code>「無法辨識」</td><td>裝完未重開 PowerShell。重開都唔得，就重新行一次 winget 安裝。</td></tr>
+  <tr><td><code>winget</code>「無法辨識」</td><td>Microsoft Store 更新「應用程式安裝程式」。</td></tr>
+  <tr><td><code>setup.py</code> 裝 Python 套件失敗，提到 greenlet、wheel 或者 Microsoft Visual C++</td><td>Python 版本太新，部分套件未有對應版本。行 <code>py install 3.13</code>，之後所有指令用 <code>py -3.13</code> 代替 <code>python</code>，例如 <code>py -3.13 setup.py</code>。</td></tr>
+  <tr><td>字型下載失敗</td><td>會自動用系統字型代替，片照出得；遲啲再行 <code>python setup.py</code> 補下載。</td></tr>
+  <tr><td>Chromium 裝唔到</td><td>會自動用 Edge 或者 Chrome 錄影，唔使理。</td></tr>
+  <tr><td>PowerShell 話「已停用指令碼執行」</td><td>我哋只用 <code>python …</code> 指令，唔受影響。</td></tr>
+</table>
+
+
+
+
+<h3>Grok 同存檔</h3>
+<table>
+  <tr><th style="width:38%">情況</th><th>解決</th></tr>
+  <tr><td>Grok 俾嘅 spec 有「…」「其餘不變」</td><td>回覆「請俾我完整檔案，唔好省略任何部分」。</td></tr>
+  <tr><td>檔案變咗 <code>xxx.py.txt</code></td><td>存檔時「存檔類型」冇揀「所有檔案」。喺檔案總管改名刪走 <code>.txt</code>（要先開 2.5 嘅「副檔名」）。</td></tr>
+  <tr><td>qa 出現 <code>SyntaxError</code> 或者 <code>IndentationError</code></td><td>多數係複製唔齊。用程式碼框嘅複製掣重新複製；或者將錯誤貼俾 Grok。</td></tr>
+  <tr><td>qa 出現 <code>UnicodeDecodeError</code></td><td>存檔編碼唔係 UTF-8。記事本重新另存，編碼揀 UTF-8。</td></tr>
+  <tr><td>Grok 唔記得規則、答非所問</td><td>喺 Project 開新對話；確認 Project 檔案同指示仲喺度。</td></tr>
+  <tr><td>Grok 用量用完</td><td>等重設，或者升級 SuperGrok。</td></tr>
+  <tr><td>Grok 睇檢查圖漏咗問題</td><td>你自己睇最準；講清楚邊格、咩問題，叫佢針對嗰度改。</td></tr>
+</table>
+
+
+<h3>出片</h3>
+<table>
+  <tr><th style="width:38%">情況</th><th>解決</th></tr>
+  <tr><td>render 失敗，提到 <code>MM_KEY</code>、401、invalid api key</td><td>key 未設定好：再做 3.3，記住要關晒 PowerShell 再開。確認 key 冇多咗空格。</td></tr>
+  <tr><td>提到 insufficient balance 或者 1008</td><td>MiniMax 餘額不足，去充值。</td></tr>
+  <tr><td>讀音錯</td><td>見 4.5。</td></tr>
+  <tr><td>片入面有啲字變咗另一種字型</td><td>新加嘅字未裁入字型檔。行 <code>python make_fonts.py</code> 再 render。</td></tr>
+  <tr><td>出片好慢</td><td>正常每條 4–5 分鐘；出片時唔好開太多其他程式；手提電腦要插電。</td></tr>
+</table>
+
+<h3>網站同 YouTube</h3>
+<table>
+  <tr><th style="width:38%">情況</th><th>解決</th></tr>
+  <tr><td>網址顯示 404</td><td>① 等多 5 分鐘。② 檢查 5.4 嘅設定。③ <code>index.html</code> 要喺 repo 第一層，唔可以喺 <code>site_out</code> 資料夾入面（即係上載時要揀入面嘅檔案，唔係拖成個 site_out 資料夾）。</td></tr>
+  <tr><td>網站有片名但播唔到</td><td><code>v</code> 資料夾入面嘅檔案漏咗上載，或者擺錯咗位置（要喺 repo 嘅 <code>v</code> 入面）。</td></tr>
+  <tr><td>網站更新咗但睇唔到</td><td>瀏覽器快取：撳 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>，或者等幾分鐘。</td></tr>
+  <tr><td>YouTube「今日配額用完」</td><td>第二日再行，會自動續上。</td></tr>
+  <tr><td>YouTube 片變咗私人</td><td>見 6.4；去 YouTube Studio 手動改公開。</td></tr>
+  <tr><td>YouTube 登入出錯、token 過期</td><td>刪除 <code>token.json</code> 再行。</td></tr>
+</table>
+
+<div class="box danger"><b>萬一 key 外洩（例如上咗 GitHub、貼咗俾人）</b>① 即刻去 MiniMax <span class="ui">API Keys</span> 刪除嗰條 key。② 開一條新 key，做一次 3.3。③ 睇吓 <span class="ui">Billing</span> 有冇異常用量。淨係刪除 GitHub 上面嘅檔案唔夠，因為 GitHub 有歷史記錄。</div>
+
+<div class="box tip"><b>有問題或者想分享成品？</b>歡迎嚟 Facebook「香港人工智能關注組」（facebook.com/groups/hongkongai）交流。套件係 MIT 授權：可以自由使用、修改、商用，保留版權聲明就得。</div>
+
+<!-- ============ 附錄 ============ -->
+<h2 class="ch"><span class="n">附錄</span></h2>
+
+<h3>A　Mac 用家</h3>
+<table>
+  <tr><th>Windows 做法</th><th>Mac 做法</th></tr>
+  <tr><td>PowerShell</td><td>「終端機」（Terminal）：⌘+空白鍵，打 Terminal</td></tr>
+  <tr><td>winget 裝軟件</td><td>先裝 Homebrew（<a href="https://brew.sh">brew.sh</a>，跟首頁指令），然後 <code>brew install python node ffmpeg</code></td></tr>
+  <tr><td><code>python</code></td><td><code>python3</code>（所有指令都咁換）</td></tr>
+  <tr><td><code>C:\reels\starter</code></td><td>例如 <code>~/reels/starter</code>（喺「個人專屬」資料夾開 <code>reels</code>）</td></tr>
+  <tr><td>網址列打 powershell 開終端機</td><td>終端機打 <code>cd ~/reels/starter</code></td></tr>
+  <tr><td>環境變數（3.3 方法 A）</td><td>用文字編輯器打開 <code>~/.zshrc</code>，加一行 <code>export MM_KEY="你的key"</code>，儲存後重開終端機</td></tr>
+  <tr><td><code>notepad .env</code></td><td><code>open -e .env</code></td></tr>
+  
+  
+  <tr><td>記事本存檔</td><td>「文字編輯」要先揀「格式 → 製作純文字」，或者用 VS Code（<code>brew install --cask visual-studio-code</code>）</td></tr>
+</table>
+
+<h3>B　其他路線</h3>
+<p>工具唔同，套件同流程一樣：佢哋都讀同一份 <code>AGENTS.md</code> 同 <code>SKILL.md</code>。每條路線都有自己一份手把手 PDF，喺教學網站下載。</p>
+<table>
+  <tr><th style="width:17%">路線</th><th style="width:23%">工具</th><th>點用</th><th style="width:28%">注意</th></tr>
+  <tr><td>B 本機 AI 助手</td><td>Antigravity、OpenAI Codex、Grok Build、Claude Code</td><td>用工具打開 <code>C:\reels\starter</code>，第一句叫佢先讀 <code>AGENTS.md</code> 同 <code>SKILL.md</code>，佢會自己行指令。</td><td>Antigravity 2026 年 12 月起支援香港；Grok Build 要 SuperGrok 或者 X Premium+；OpenAI 同 Claude 官方未支援香港。</td></tr>
+  <tr><td>C 網頁版 AI</td><td>Grok、Gemini、ChatGPT 網頁版或 app</td><td>上載規則同範例，叫佢寫劇本同 spec；你自己存檔、自己行指令，再上載檢查圖俾佢睇。</td><td>最多手工，但免費版都用得。<b>唔好上載 <code>.env</code></b>。</td></tr>
+  <tr><td>A 雲端</td><td>Claude 網頁版或 app</td><td>上載套件，AI 喺雲端電腦行晒成個流程，你下載成品；你部電腦唔使裝軟件。</td><td>Claude 官方未支援香港。</td></tr>
+</table>
+
+<h3>C　指令速查</h3>
+<p>喺 <code>C:\reels\starter</code> 行。<code>&lt;slug&gt;</code> 係 spec 入面嘅英文名，例如 <code>demand_law</code>。</p>
+<table>
+  <tr><th>指令</th><th>做咩</th></tr>
+  <tr><td><code>python setup.py</code></td><td>第一次安裝（重行冇壞影響）</td></tr>
+  <tr><td><code>python reel.py qa specs/&lt;slug&gt;.py</code></td><td>生成畫面同檢查圖（免費）</td></tr>
+  <tr><td><code>python reel.py render &lt;slug&gt;</code></td><td>配音同出片（收費）</td></tr>
+  <tr><td><code>python reel.py check &lt;slug&gt;</code></td><td>成品抽格檢查</td></tr>
+  <tr><td><code>python reel.py deliver &lt;slug&gt; "課題名"</code></td><td>複製成品去 <code>output\課題名\</code></td></tr>
+  <tr><td><code>python reel.py site</code></td><td>生成網站去 <code>site_out\</code>（會自動檢查 key）</td></tr>
+  <tr><td><code>python reel.py meta</code></td><td>生成 YouTube 標題描述</td></tr>
+  <tr><td><code>python reel.py scan &lt;資料夾&gt;</code></td><td>上載前檢查有冇 key 或敏感檔案</td></tr>
+  <tr><td><code>python make_fonts.py</code></td><td>重新裁剪字型（加新字之後）</td></tr>
+</table>
+
+<h3>D　名詞解釋</h3>
+<table>
+  <tr><th style="width:26%">名詞</th><th>解釋</th></tr>
+  <tr><td>終端機／PowerShell</td><td>用打字嘅方式叫電腦做嘢嘅視窗。</td></tr>
+  <tr><td>API key</td><td>一串密碼，等程式可以用你個 MiniMax 帳戶配音，會扣你嘅錢。</td></tr>
+  <tr><td>環境變數</td><td>Windows 幫你記住嘅設定值，程式可以讀，但唔會出現喺任何檔案入面。</td></tr>
+  <tr><td>spec</td><td>描述一條片嘅 Python 檔：每句旁白、畫面上嘅字、圖、動畫、出現時間。</td></tr>
+  <tr><td>slug</td><td>每條片嘅英文代號，例如 <code>demand_law</code>，用嚟做資料夾名。</td></tr>
+  <tr><td>QA／檢查圖</td><td>出片前嘅檢查：每句完結截一格，砌成一張大圖。</td></tr>
+  <tr><td>render</td><td>配音、對字幕、逐格錄影、合成 MP4 嘅過程。</td></tr>
+  <tr><td>repo（repository）</td><td>GitHub 上面放一個項目所有檔案嘅地方。</td></tr>
+  <tr><td>commit</td><td>將一批改動儲存入 repo，同時寫一句說明。</td></tr>
+  <tr><td>GitHub Pages</td><td>GitHub 免費將 repo 入面嘅網頁檔案變成網站。</td></tr>
+  <tr><td>git／push</td><td>喺電腦同 GitHub 之間同步檔案嘅工具；push 即係上載。</td></tr>
+  <tr><td>.env</td><td>套件嘅設定檔，可能有 key，唔可以上載。</td></tr>
+  <tr><td>AGENTS.md</td><td>俾 AI 助手讀嘅規則檔；想 AI 以後都跟嘅規則就寫入去。</td></tr>
+</table>
+
+</body>
+</html>

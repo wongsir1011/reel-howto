@@ -18,12 +18,24 @@ def dur(p):
                                 capture_output=True, text=True).stdout)
 
 
+# 記低砌過嘅片（長度、大小、檔名）：換電腦或者喺新嘅雲端工作區，冇咗原片都可以照砌返完整網站
+BUILT = HERE / 'built.json'
+built = json.loads(BUILT.read_text(encoding='utf-8')) if BUILT.exists() else {}
+
 vids = []
 for n, v in enumerate(C['videos'], 1):
     src = REELS / v['slug'] / 'final.mp4'
-    if not src.exists():
-        print('（未出片，跳過）', v['slug']); continue
     name = f"{n:03d}_{v['slug']}"; out = V / f'{name}.mp4'
+    if not src.exists():
+        b = built.get(v['slug'])
+        if out.exists():
+            b = dict(file=name, dur=round(dur(out)), mb=round(out.stat().st_size / 1e6, 1))
+        if not b:
+            print('（未出片，跳過）', v['slug']); continue
+        print('（沿用之前上載咗嘅片）', v['slug'])
+        vids.append(dict(n=n, file=b['file'], title=v['title'], code=v['code'], fmt=v.get('fmt', ''), ch=v.get('ch', ''),
+                         yt=YT.get(v['code'], ''), dur=b['dur'], mb=b['mb']))
+        continue
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryfast',
                         '-crf', '27', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', str(out)], check=True)
@@ -31,6 +43,9 @@ for n, v in enumerate(C['videos'], 1):
                         str(V / f'{name}.jpg')], check=True)
     vids.append(dict(n=n, file=name, title=v['title'], code=v['code'], fmt=v.get('fmt', ''), ch=v.get('ch', ''),
                      yt=YT.get(v['code'], ''), dur=round(dur(out)), mb=round(out.stat().st_size / 1e6, 1)))
+
+built.update({C['videos'][x['n'] - 1]['slug']: dict(file=x['file'], dur=x['dur'], mb=x['mb']) for x in vids})
+BUILT.write_text(json.dumps(built, ensure_ascii=False, indent=1), encoding='utf-8')
 
 tpl = (HERE / 'index.tpl.html').read_text(encoding='utf-8')
 rep = {'/*VIDS*/': json.dumps(vids, ensure_ascii=False), '%COUNT%': str(len(vids)), '%TOTAL%': str(C.get('total_planned', len(C['videos']))),
